@@ -1,5 +1,6 @@
 // Native
 import { join } from "node:path";
+import { randomUUID } from "node:crypto";
 
 import {
   app,
@@ -29,6 +30,12 @@ import { setupInAppPurchase, getProducts } from "./in-app-purchase";
 import { setupDeepLinkHandlers, setMainWindow, handleInitialDeepLink, launchedWithDeepLink } from "./deep-link";
 import { setupNotificationScheduler } from "./notification-scheduler";
 import { setupTray, setIsQuitting } from "./tray";
+import {
+  ClientInfo,
+  detectDistribution,
+  platformName,
+  releaseChannelFromVersion,
+} from "./client-info";
 import { setupStartupHandlers, shouldStartMinimized } from "./startup";
 
 // import { fileURLToPath } from "node:url";
@@ -163,6 +170,9 @@ const appStartTime = Date.now();
 
 // Prepare the renderer once the app is ready
 // Store isDev status globally after import
+// Stable for the whole main-process lifetime; renderer reloads reuse it.
+const launchId = randomUUID();
+
 let isDevMode = false;
 let isMasDevMode = false;
 
@@ -412,6 +422,26 @@ app.on("ready", async () => {
     nodeVersion: process.versions.node,
     appVersion: app.getVersion(),
   }));
+
+  // Client info for session tracking. launchId is fixed for the lifetime of
+  // the main process so renderer reloads reuse it.
+  ipcMain.handle(
+    "getClientInfo",
+    (): ClientInfo => ({
+      launchId,
+      appVersion: app.getVersion(),
+      platform: platformName(process.platform),
+      osVersion: process.getSystemVersion(),
+      arch: process.arch,
+      releaseChannel: releaseChannelFromVersion(app.getVersion()),
+      distribution: detectDistribution({
+        mas: !!process.mas,
+        windowsStore: !!process.windowsStore,
+        snap: !!process.env["SNAP"],
+        flatpak: !!process.env["FLATPAK_ID"],
+      }),
+    }),
+  );
 
   ipcMain.handle("openExternal", (_event, url: string) => shell.openExternal(url));
 

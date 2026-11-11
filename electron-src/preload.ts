@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-namespace */
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 import { ipcRenderer, IpcRenderer, contextBridge } from "electron";
+import type { ClientInfo } from "./client-info";
 
 // Types for notification configuration
 export interface NotificationConfig {
@@ -125,6 +126,8 @@ declare global {
       getStartMinimized: () => Promise<boolean>;
       // Debug/Dev mode
       getDebugInfo: () => Promise<DebugInfo>;
+      // Client info for session tracking
+      getClientInfo?: () => Promise<ClientInfo>;
       // Streak data — renderer pushes the latest streak so the tray menu can
       // surface it without holding a Supabase session itself.
       updateStreakData: (data: StreakData) => void;
@@ -239,6 +242,10 @@ contextBridge.exposeInMainWorld("electronAPI", {
   // Debug/Dev mode
   getDebugInfo: (): Promise<DebugInfo> =>
     ipcRenderer.invoke("getDebugInfo"),
+
+  // Client info for session tracking
+  getClientInfo: (): Promise<ClientInfo> =>
+    ipcRenderer.invoke("getClientInfo"),
 
   // System locale
   getSystemLocale: (): Promise<string> =>

@@ -63,6 +63,16 @@ export interface DebugInfo {
   appVersion: string;
 }
 
+export interface ClientInfo {
+  launchId: string;
+  appVersion: string;
+  platform: "macos" | "windows" | "linux";
+  osVersion: string;
+  arch: string;
+  releaseChannel: "stable" | "beta" | "alpha";
+  distribution: "direct" | "mas" | "msstore" | "snap" | "flatpak";
+}
+
 export interface LoginItemSettings {
   openAtLogin: boolean;
   openAsHidden: boolean;
@@ -79,6 +89,7 @@ export interface ElectronAPI {
   getProducts: () => Promise<Electron.Product[]>;
   isMas: () => Promise<boolean>;
   getDebugInfo: () => Promise<DebugInfo>;
+  getClientInfo?: () => Promise<ClientInfo>;
   getSystemLocale: () => Promise<string>;
   // Deep linking
   onDeepLink: (callback: (data: DeepLinkData) => void) => (...args: unknown[]) => void;
