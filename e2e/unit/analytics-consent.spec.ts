@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { isAnalyticsConsentResolved } from "../../renderer/src/lib/analytics-consent";
+import { isAnalyticsConsentResolved, maySyncSettingsToCloud } from "../../renderer/src/lib/analytics-consent";
 
 const base = {
   authLoading: false,
@@ -28,5 +28,20 @@ test.describe("isAnalyticsConsentResolved", () => {
     expect(
       isAnalyticsConsentResolved({ ...base, userId: "b", cloudResolvedUserId: "a" }),
     ).toBe(false);
+  });
+});
+
+test.describe("maySyncSettingsToCloud", () => {
+  test("no write for a signed-in user before their cloud settings resolve", () => {
+    expect(maySyncSettingsToCloud({ userId: "a", cloudResolvedUserId: null })).toBe(false);
+  });
+  test("no write for a new user while the previous user's resolution lingers", () => {
+    expect(maySyncSettingsToCloud({ userId: "b", cloudResolvedUserId: "a" })).toBe(false);
+  });
+  test("writes after the same user resolves (row or no row)", () => {
+    expect(maySyncSettingsToCloud({ userId: "a", cloudResolvedUserId: "a" })).toBe(true);
+  });
+  test("signed out: nothing to sync", () => {
+    expect(maySyncSettingsToCloud({ userId: null, cloudResolvedUserId: null })).toBe(false);
   });
 });

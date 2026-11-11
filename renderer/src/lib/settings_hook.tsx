@@ -17,7 +17,10 @@ import { useSupabase } from "./supabase-provider";
 import i18n from "@/lib/i18n";
 import { toast } from "sonner";
 import { detectAppLanguage } from "@/lib/locale-detect";
-import { isAnalyticsConsentResolved } from "@/lib/analytics-consent";
+import {
+  isAnalyticsConsentResolved,
+  maySyncSettingsToCloud as mayCloudSyncSettings,
+} from "@/lib/analytics-consent";
 
 export interface Settings {
   keyboard: KeyboardLayout;
@@ -677,6 +680,11 @@ export const SettingsProvider = ({ children }) => {
     });
   }, [settings.appLanguage]);
 
+  const mayCloudSync = mayCloudSyncSettings({
+    userId: user?.id ?? null,
+    cloudResolvedUserId,
+  });
+
   useEffect(() => {
     if (typeof window === "undefined") return;
 
@@ -686,8 +694,12 @@ export const SettingsProvider = ({ children }) => {
 
     localStorage.setItem("settings", JSON.stringify(safeSettings));
 
+    // Never upsert before this user's cloud settings are resolved: the local
+    // (possibly default) values would race the fetch and could erase an opt-out.
+    // Resolving re-runs this effect, so a first-time user (no row) still gets one.
+    if (!mayCloudSync) return;
     saveSettings(safeSettings);
-  }, [settings, saveSettings]);
+  }, [settings, saveSettings, mayCloudSync]);
 
   if (!dispatch) {
     console.error("No dispatch");
