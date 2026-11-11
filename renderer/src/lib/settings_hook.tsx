@@ -7,6 +7,7 @@ import {
   useContext,
   useEffect,
   useLayoutEffect,
+  useMemo,
   useReducer,
   useRef,
   useState,
@@ -16,6 +17,7 @@ import { useSupabase } from "./supabase-provider";
 import i18n from "@/lib/i18n";
 import { toast } from "sonner";
 import { detectAppLanguage } from "@/lib/locale-detect";
+import { isAnalyticsConsentResolved } from "@/lib/analytics-consent";
 
 export interface Settings {
   keyboard: KeyboardLayout;
@@ -472,13 +474,31 @@ const SettingsDispatchContext = createContext<Dispatch<ChangeSettingsAction>>(
 export type SettingsSyncStatus = "idle" | "syncing" | "saved" | "error";
 const SettingsSyncStatusContext = createContext<SettingsSyncStatus>("idle");
 
+export interface AnalyticsConsent {
+  /** True once the saved analytics preference is known (local, and cloud if signed in). */
+  resolved: boolean;
+  /** Current `settings.analytics`. Only trustworthy when `resolved` is true. */
+  enabled: boolean;
+}
+// Default is unresolved so anything outside the provider never tracks.
+const AnalyticsConsentContext = createContext<AnalyticsConsent>({
+  resolved: false,
+  enabled: false,
+});
+
 export const SettingsProvider = ({ children }) => {
   const [settings, dispatch] = useReducer(reducer, defaultSettings);
   const [syncStatus, setSyncStatus] = useState<SettingsSyncStatus>("idle");
   const savedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dbSettingsLoaded = useRef(false);
 
-  const { supabase, user } = useSupabase();
+  const { supabase, user, isLoading: authLoading } = useSupabase();
+
+  // Analytics-consent readiness. Both are set in the same tick as the
+  // LOAD_SETTINGS dispatch they describe, so React batches them into one render
+  // and `resolved` can never be true while `settings.analytics` is still default.
+  const [localLoaded, setLocalLoaded] = useState(false);
+  const [cloudResolvedUserId, setCloudResolvedUserId] = useState<string | null>(null);
 
   // Load settings from localStorage after hydration (client-side only)
   useLayoutEffect(() => {
@@ -486,6 +506,7 @@ export const SettingsProvider = ({ children }) => {
 
     const savedSettings = JSON.parse(localStorage.getItem("settings") || "{}");
     dispatch({ type: "LOAD_SETTINGS", settings: savedSettings });
+    setLocalLoaded(true);
 
     let cancelled = false;
     if (savedSettings.autoDetectAppLanguage !== false) {
@@ -502,7 +523,12 @@ export const SettingsProvider = ({ children }) => {
 
   // Sync settings from Supabase when user logs in
   useEffect(() => {
-    if (!user) return;
+    if (!user) {
+      // Signed out: a later sign-in (even the same account) must re-resolve.
+      setCloudResolvedUserId(null);
+      return;
+    }
+    const userId = user.id;
 
     const fetchSettings = async () => {
       const { data, error } = await supabase
@@ -555,6 +581,8 @@ export const SettingsProvider = ({ children }) => {
         dispatch({ type: "LOAD_SETTINGS", settings: dbSettings });
         dbSettingsLoaded.current = true;
       }
+      // Row loaded, or no row (PGRST116). Errors return early above and stay unresolved.
+      setCloudResolvedUserId(userId);
     };
 
     fetchSettings();
@@ -665,11 +693,24 @@ export const SettingsProvider = ({ children }) => {
     console.error("No dispatch");
   }
 
+  const resolved = isAnalyticsConsentResolved({
+    authLoading,
+    userId: user?.id ?? null,
+    localLoaded,
+    cloudResolvedUserId,
+  });
+  const consent = useMemo<AnalyticsConsent>(
+    () => ({ resolved, enabled: settings.analytics }),
+    [resolved, settings.analytics],
+  );
+
   return (
     <SettingsSyncStatusContext.Provider value={syncStatus}>
       <SettingsContext.Provider value={settings}>
         <SettingsDispatchContext.Provider value={dispatch}>
-          {children}
+          <AnalyticsConsentContext.Provider value={consent}>
+            {children}
+          </AnalyticsConsentContext.Provider>
         </SettingsDispatchContext.Provider>
       </SettingsContext.Provider>
     </SettingsSyncStatusContext.Provider>
@@ -683,6 +724,10 @@ export function useSettings() {
 
 export function useSettingsDispatch() {
   return useContext(SettingsDispatchContext);
+}
+
+export function useAnalyticsConsent(): AnalyticsConsent {
+  return useContext(AnalyticsConsentContext);
 }
 
 export function useSettingsSyncStatus() {
