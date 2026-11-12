@@ -14,6 +14,10 @@ Sentry.init({
     SENTRY_DSN ||
     "https://b91033c73a0f46a287bfaa7959809d12@o157203.ingest.sentry.io/6633710",
   tracesSampleRate: 1.0,
+  // Keep the once-per-launch record-session POST (hosted or local Supabase
+  // URL) out of the metered span quota. Fetch span names look like
+  // "POST https://<ref>.supabase.co/functions/v1/record-session".
+  ignoreSpans: [/\/functions\/v1\/record-session/],
   integrations: [
     // User-initiated feedback. autoInject:false suppresses the floating
     // launcher widget — we wire the form from AboutSettings's "Send
