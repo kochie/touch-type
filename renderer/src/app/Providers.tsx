@@ -23,6 +23,7 @@ import { StreakProvider } from "@/lib/streak_hook";
 import { ProfileTimezoneProvider } from "@/lib/profile-timezone";
 import { IapBridge } from "@/lib/iap-bridge";
 import { PushBridge } from "@/lib/push-bridge";
+import { SessionTracker } from "@/lib/session-tracker";
 
 export default function Providers({ children }) {
   return (
@@ -32,6 +33,7 @@ export default function Providers({ children }) {
       <IapBridge />
         <SettingsProvider>
           <PushBridge />
+          <SessionTracker />
           <ResultsProvider>
             <PlanProvider>
               <StreakProvider>
