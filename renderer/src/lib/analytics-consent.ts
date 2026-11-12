@@ -33,3 +33,13 @@ export function maySyncSettingsToCloud(i: {
 }): boolean {
   return i.userId !== null && i.cloudResolvedUserId === i.userId;
 }
+
+/**
+ * Merges the analytics preference when cloud settings load. Cloud wins for
+ * every other setting, but an opt-out wins here: a local `false` (for example
+ * set while signed out, or an opt-out whose upload failed) is kept even when
+ * the cloud row still says `true` (new rows default to true).
+ */
+export function mergeAnalyticsOptOut(local: boolean, cloud: boolean): boolean {
+  return local && cloud;
+}

@@ -20,6 +20,7 @@ import { detectAppLanguage } from "@/lib/locale-detect";
 import {
   isAnalyticsConsentResolved,
   maySyncSettingsToCloud as mayCloudSyncSettings,
+  mergeAnalyticsOptOut,
 } from "@/lib/analytics-consent";
 
 export interface Settings {
@@ -151,6 +152,11 @@ type ChangeSettingsAction =
   | {
       type: "LOAD_SETTINGS";
       settings: Partial<typeof defaultSettings>;
+    }
+  | {
+      /** Cloud settings: cloud wins, except an analytics opt-out held locally. */
+      type: "LOAD_CLOUD_SETTINGS";
+      settings: Partial<typeof defaultSettings> & { analytics: boolean };
     }
   | {
       type: "SET_ANALYTICS";
@@ -287,6 +293,15 @@ const reducer = (
       return {
         ...state,
         ...action.settings,
+      };
+    }
+    case "LOAD_CLOUD_SETTINGS": {
+      // Reads the current (localStorage-loaded) state, so a local opt-out made
+      // while signed out survives sign-in; the save effect then pushes it.
+      return {
+        ...state,
+        ...action.settings,
+        analytics: mergeAnalyticsOptOut(state.analytics, action.settings.analytics),
       };
     }
     case "SET_ANALYTICS": {
@@ -581,7 +596,7 @@ export const SettingsProvider = ({ children }) => {
           backgroundOpacity: (data as any).background_opacity ?? 0.85,
           confettiOnPersonalBest: (data as any).confetti_on_personal_best ?? true,
         };
-        dispatch({ type: "LOAD_SETTINGS", settings: dbSettings });
+        dispatch({ type: "LOAD_CLOUD_SETTINGS", settings: dbSettings });
         dbSettingsLoaded.current = true;
       }
       // Row loaded, or no row (PGRST116). Errors return early above and stay unresolved.

@@ -8,10 +8,13 @@ export const INSTALL_ID_KEY = "touch-typer-install-id";
 /** Remembers the last launch we attempted to record, so renderer reloads in the same launch do not resend. */
 export const LAST_LAUNCH_KEY = "touch-typer-last-session-launch";
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 function readInstallId(): string {
   try {
     const existing = localStorage.getItem(INSTALL_ID_KEY);
-    if (existing) return existing;
+    // A corrupted or tampered value is replaced, not sent.
+    if (existing && UUID_RE.test(existing)) return existing;
     const created = crypto.randomUUID();
     localStorage.setItem(INSTALL_ID_KEY, created);
     return created;
@@ -33,7 +36,13 @@ export function SessionTracker(): null {
   const attemptedRef = useRef(false);
 
   useEffect(() => {
-    if (!resolved || !enabled || attemptedRef.current) return;
+    if (!resolved || attemptedRef.current) return;
+    if (!enabled) {
+      // Opted out when the preference resolved: this launch is decided. A later
+      // flip (e.g. cloud settings loading after sign-in) must not send.
+      attemptedRef.current = true;
+      return;
+    }
     const getClientInfo = window.electronAPI?.getClientInfo;
     if (!getClientInfo) return;
     attemptedRef.current = true;
@@ -48,7 +57,7 @@ export function SessionTracker(): null {
         } catch {
           // Storage unavailable: fall back to the per-mount guard only.
         }
-        await getSupabaseClient().functions.invoke("record-session", {
+        const { error } = await getSupabaseClient().functions.invoke("record-session", {
           body: {
             sessionId: info.launchId,
             installId: readInstallId(),
@@ -60,6 +69,8 @@ export function SessionTracker(): null {
             distribution: info.distribution,
           },
         });
+        // invoke() reports failures in `error` rather than throwing.
+        if (error) console.debug("session-tracker: record failed", error);
       } catch (err) {
         console.debug("session-tracker: record failed", err);
       }

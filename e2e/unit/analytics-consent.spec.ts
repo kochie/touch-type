@@ -1,5 +1,9 @@
 import { test, expect } from "@playwright/test";
-import { isAnalyticsConsentResolved, maySyncSettingsToCloud } from "../../renderer/src/lib/analytics-consent";
+import {
+  isAnalyticsConsentResolved,
+  maySyncSettingsToCloud,
+  mergeAnalyticsOptOut,
+} from "../../renderer/src/lib/analytics-consent";
 
 const base = {
   authLoading: false,
@@ -43,5 +47,20 @@ test.describe("maySyncSettingsToCloud", () => {
   });
   test("signed out: nothing to sync", () => {
     expect(maySyncSettingsToCloud({ userId: null, cloudResolvedUserId: null })).toBe(false);
+  });
+});
+
+test.describe("mergeAnalyticsOptOut", () => {
+  test("local opt-out wins over a cloud default of true", () => {
+    expect(mergeAnalyticsOptOut(false, true)).toBe(false);
+  });
+  test("cloud opt-out wins over local true", () => {
+    expect(mergeAnalyticsOptOut(true, false)).toBe(false);
+  });
+  test("both on stays on", () => {
+    expect(mergeAnalyticsOptOut(true, true)).toBe(true);
+  });
+  test("both off stays off", () => {
+    expect(mergeAnalyticsOptOut(false, false)).toBe(false);
   });
 });

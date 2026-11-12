@@ -225,6 +225,53 @@ test.describe("session tracking", () => {
     expect(await countRows(ids.installId)).toBe(1);
   });
 
+  test("a signed-out opt-out survives an in-session sign-in", async ({ page, context }) => {
+    const user = await newUser("e2e-sess-signin-off");
+    const ids = newIds();
+    // New accounts get a settings row with analytics defaulting to true.
+    const before = await db.query<{ analytics: boolean }>(
+      "SELECT analytics FROM public.settings WHERE user_id = $1",
+      [user.id],
+    );
+    expect(before.rows).toEqual([{ analytics: true }]);
+
+    // Local opt-out while signed out, with the bridge present for this launch.
+    await context.addInitScript(() => {
+      try {
+        if (localStorage.getItem("settings") === null) {
+          localStorage.setItem("settings", JSON.stringify({ analytics: false }));
+        }
+      } catch {
+        /* ignore */
+      }
+    });
+    await addBridge(context, ids);
+    const requests = trackRecordRequests(page);
+    await page.goto("/");
+    await signInUI(page, user.email, password);
+
+    // Cloud settings loaded after sign-in: the opt-out wins and is pushed up.
+    // Soft, so a regression still reports the send assertions below.
+    await expect
+      .configure({ soft: true })
+      .poll(
+        async () => {
+          const { rows } = await db.query<{ analytics: boolean }>(
+            "SELECT analytics FROM public.settings WHERE user_id = $1",
+            [user.id],
+          );
+          return rows[0]?.analytics;
+        },
+        { timeout: 15_000 },
+      )
+      .toBe(false);
+    await page.waitForTimeout(5_000);
+    expect(await countRows(ids.installId)).toBe(0);
+    expect(requests.count()).toBe(0);
+    const local = await page.evaluate(() => JSON.parse(localStorage.getItem("settings") || "{}").analytics);
+    expect(local).toBe(false);
+  });
+
   test("does nothing without the desktop bridge", async ({ page }) => {
     const user = await newUser("e2e-sess-nobridge");
     const installId = randomUUID();
