@@ -92,7 +92,7 @@ jobs:
         # regression test for the real release flow.
         run: |
           sudo snap install snapcraft --channel=7.x/stable --classic
-          sudo snap install lxd
+          sudo snap install lxd --channel=5.21/stable
           sudo lxd init --auto
           sudo chmod 666 /var/snap/lxd/common/lxd/unix.socket
           # Open the iptables FORWARD chain so containers on lxdbr0 can
