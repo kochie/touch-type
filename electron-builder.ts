@@ -254,6 +254,10 @@ const config: Configuration = {
     ],
   },
 
+  snap: {
+    base: "core22",
+  },
+
   nsis: {
     oneClick: false,
   },
