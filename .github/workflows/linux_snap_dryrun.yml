@@ -147,6 +147,13 @@ jobs:
           echo "=== try launching core22 the way snapcraft does ==="
           lxc launch dbgbuildd:jammy dbgtest 2>&1 | tail -6 || true
           lxc launch images:ubuntu/22.04 dbgtest2 2>&1 | tail -4 || true
+          echo "=== lxd projects/profiles/storage/networks ==="
+          lxc project list 2>&1 | head -8; lxc profile list 2>&1 | head -8; lxc storage list 2>&1 | head -6; lxc network list 2>&1 | head -6
+          echo "=== run snapcraft by hand with trace logging ==="
+          cd dist/__snap-arm64 2>/dev/null || cd dist/__snap-x64 2>/dev/null || true
+          pwd; ls
+          SNAPCRAFT_BUILD_ENVIRONMENT=lxd snapcraft snap --output out.snap --verbosity=trace 2>&1 | tail -70 | cut -c1-220 || true
+          cd "$GITHUB_WORKSPACE"
           for f in ~/.local/state/snapcraft/log/*.log; do
             echo "=== $f (last 80 lines) ==="; tail -80 "$f"
           done
