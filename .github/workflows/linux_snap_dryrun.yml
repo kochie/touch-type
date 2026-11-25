@@ -130,6 +130,18 @@ jobs:
           # push to the snap store from this workflow.
           SNAPCRAFT_BUILD_ENVIRONMENT: lxd
 
+      - name: Snapcraft / LXD diagnostics
+        if: failure()
+        run: |
+          echo "=== arch ==="; uname -m; dpkg --print-architecture
+          echo "=== lxc version ==="; lxc version || true
+          echo "=== lxc remote list ==="; lxc remote list || true
+          echo "=== lxc image list (local) ==="; lxc image list || true
+          echo "=== lxc list ==="; lxc list || true
+          for f in ~/.local/state/snapcraft/log/*.log; do
+            echo "=== $f (last 80 lines) ==="; tail -80 "$f"
+          done
+
       - name: List produced artifacts
         if: always()
         run: |
