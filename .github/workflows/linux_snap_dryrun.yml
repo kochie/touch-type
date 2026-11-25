@@ -138,6 +138,15 @@ jobs:
           echo "=== lxc remote list ==="; lxc remote list || true
           echo "=== lxc image list (local) ==="; lxc image list || true
           echo "=== lxc list ==="; lxc list || true
+          echo "=== probe buildd image index ==="
+          curl -sS -o /dev/null -w "buildd index HTTP %{http_code}\n" https://cloud-images.ubuntu.com/buildd/releases/streams/v1/index.json || true
+          curl -sS https://cloud-images.ubuntu.com/buildd/releases/streams/v1/index.json | head -c 600 || true; echo
+          lxc remote add dbgbuildd https://cloud-images.ubuntu.com/buildd/releases --protocol=simplestreams --public 2>&1 | tail -2 || true
+          echo "=== buildd jammy images by arch ==="
+          lxc image list dbgbuildd: jammy --format csv -c lfdasu 2>&1 | head -12 || true
+          echo "=== try launching core22 the way snapcraft does ==="
+          lxc launch dbgbuildd:jammy dbgtest 2>&1 | tail -6 || true
+          lxc launch images:ubuntu/22.04 dbgtest2 2>&1 | tail -4 || true
           for f in ~/.local/state/snapcraft/log/*.log; do
             echo "=== $f (last 80 lines) ==="; tail -80 "$f"
           done
