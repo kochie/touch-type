@@ -16,6 +16,7 @@ import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testDir: ".",
   testMatch: /.*\.spec\.ts$/,
+  testIgnore: /unit\//,
   fullyParallel: false, // tests share the same Supabase DB
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,

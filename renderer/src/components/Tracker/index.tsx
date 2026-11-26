@@ -29,6 +29,7 @@ import { useWords } from "@/lib/word-provider";
 import { useCode } from "@/lib/code-provider";
 import { lookupKeyboard, KeyboardLayoutNames } from "@/keyboards";
 import { Result, useResults } from "@/lib/result-provider";
+import { trackFunnelEvent } from "@/lib/analytics";
 import { ModalType, useModal } from "@/lib/modal-provider";
 import { usePvP } from "@/lib/pvp-provider";
 import clsx from "clsx";
@@ -375,6 +376,7 @@ export default function Tracker({ mode, rightPanel }: { mode?: "code"; rightPane
           }
         }
 
+        const savedResultCount = resultsRef.current.length;
         const results: Result = {
           correct,
           incorrect,
@@ -393,6 +395,7 @@ export default function Tracker({ mode, rightPanel }: { mode?: "code"; rightPane
         };
 
         putResult(results);
+        if (savedResultCount === 0) trackFunnelEvent("first_test_completed");
         resetWords();
         statsDispatch({ type: "RESET" });
       }
