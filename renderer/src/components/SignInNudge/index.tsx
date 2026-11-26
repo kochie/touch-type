@@ -7,10 +7,7 @@ import { useUser } from "@/lib/supabase-provider";
 import { useResults } from "@/lib/result-provider";
 import { ModalType, useModal } from "@/lib/modal-provider";
 import { trackFunnelEvent } from "@/lib/analytics";
-import {
-  parseDismissedAt,
-  shouldShowSignInNudge,
-} from "@/lib/signin-nudge";
+import { parseDismissedAt, shouldShowSignInNudge } from "@/lib/signin-nudge";
 
 const STORAGE_KEY = "signinNudgeDismissedAt";
 
@@ -94,39 +91,45 @@ export default function SignInNudge(): React.JSX.Element | null {
 
   const noun = localResultCount === 1 ? "session" : "sessions";
 
+  // Zero-height anchor sitting at the bottom edge of the canvas: the nudge is
+  // absolutely positioned inside it, so it takes no layout space (the page is a
+  // vertically centred, height-bounded column) and cannot move the words or
+  // keyboard. It occupies the empty strip under the keyboard drawing.
   return (
-    <div
-      role="status"
-      className="mx-auto mt-2 mb-3 flex w-fit max-w-[calc(100vw-2rem)] flex-wrap items-center justify-center gap-x-3 gap-y-2 rounded-xl border border-slate-300 bg-white/80 px-4 py-2 text-sm text-slate-700 shadow-sm backdrop-blur dark:border-white/10 dark:bg-slate-900/80 dark:text-slate-200"
-    >
-      <span>
-        Sign in to save your {localResultCount} {noun} and keep your streak
-      </span>
-      <button
-        type="button"
-        {...noFocus}
-        onClick={() => accept(ModalType.SIGN_IN)}
-        className="rounded-md bg-sky-600 px-3 py-1 font-medium text-white hover:bg-sky-500"
+    <div className="relative h-0">
+      <div
+        role="status"
+        className="absolute inset-x-0 bottom-3 mx-auto flex w-fit max-w-[calc(100vw-2rem)] flex-wrap items-center justify-center gap-x-3 gap-y-2 rounded-xl border border-slate-300 bg-white/80 px-4 py-2 text-sm text-slate-700 shadow-sm backdrop-blur dark:border-white/10 dark:bg-slate-900/80 dark:text-slate-200"
       >
-        Sign in
-      </button>
-      <button
-        type="button"
-        {...noFocus}
-        onClick={() => accept(ModalType.SIGN_UP)}
-        className="rounded-md border border-slate-300 px-3 py-1 font-medium hover:bg-slate-100 dark:border-white/20 dark:hover:bg-white/10"
-      >
-        Sign up
-      </button>
-      <button
-        type="button"
-        {...noFocus}
-        onClick={dismiss}
-        aria-label="Dismiss"
-        className="rounded-md px-2 py-1 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white"
-      >
-        <FontAwesomeIcon icon={faXmark} />
-      </button>
+        <span>
+          Sign in to save your {localResultCount} {noun} and keep your streak
+        </span>
+        <button
+          type="button"
+          {...noFocus}
+          onClick={() => accept(ModalType.SIGN_IN)}
+          className="rounded-md bg-sky-600 px-3 py-1 font-medium text-white hover:bg-sky-500"
+        >
+          Sign in
+        </button>
+        <button
+          type="button"
+          {...noFocus}
+          onClick={() => accept(ModalType.SIGN_UP)}
+          className="rounded-md border border-slate-300 px-3 py-1 font-medium hover:bg-slate-100 dark:border-white/20 dark:hover:bg-white/10"
+        >
+          Sign up
+        </button>
+        <button
+          type="button"
+          {...noFocus}
+          onClick={dismiss}
+          aria-label="Dismiss"
+          className="rounded-md px-2 py-1 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white"
+        >
+          <FontAwesomeIcon icon={faXmark} />
+        </button>
+      </div>
     </div>
   );
 }
