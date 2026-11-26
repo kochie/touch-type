@@ -48,20 +48,25 @@ group by 1
 order by 1 desc
 limit 12;
 
--- 4. Subscriptions snapshot right now (trials and active premium appear here)
+-- 4. PRIMARY premium measure: subscriptions snapshot right now (trials and active premium).
+--    Stripe rows (billing_service 'STRIPE') appear only once web checkout traffic exists.
 select billing_plan, billing_service, status, count(*) as subscriptions
 from subscriptions
 group by 1, 2, 3
 order by 4 desc;
 
--- 5. Trials and premium subscriptions created per week
---    (rows are created at signup as free, so this stays 0 for a week with no new paid/trial rows)
+-- 5. Premium/trialing rows by week of last change (updated_at).
+--    This approximates the week a user became (or last changed) premium. It is a proxy,
+--    not an event log: any later edit to the row moves it to a newer week.
+--    Use query 4 as the primary measure.
 select
-  date_trunc('week', created_at)::date as week,
-  count(*) filter (where status = 'trialing') as trials_started,
-  count(*) filter (where billing_plan = 'premium' and status = 'active') as premium_active
+  date_trunc('week', updated_at)::date as week,
+  count(*) filter (where status = 'trialing') as trialing,
+  count(*) filter (where status = 'active') as active_premium
 from subscriptions
-where created_at <= now()
+where billing_plan = 'premium'
+  and status in ('active', 'trialing')
+  and updated_at <= now()
 group by 1
 order by 1 desc
 limit 12;
