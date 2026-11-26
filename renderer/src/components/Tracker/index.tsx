@@ -22,6 +22,7 @@ import {
   faBullseye,
 } from "@fortawesome/pro-duotone-svg-icons";
 import Canvas from "../Canvas";
+import SignInNudge from "../SignInNudge";
 import { Key, Keyboard } from "@/keyboards/key";
 import sample from "lodash.sample";
 import { useSettings } from "@/lib/settings_hook";
@@ -704,6 +705,7 @@ export default function Tracker({ mode, rightPanel }: { mode?: "code"; rightPane
         keyboardName={activeKeyboardName}
         heightSubtraction={effectiveCodeMode && !currentRace ? 455 : 300}
       />
+      {!currentRace && <SignInNudge />}
     </div>
   );
 }
