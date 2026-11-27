@@ -1,4 +1,5 @@
 "use client";
+import { useCaptcha } from "@/components/Captcha";
 import { useEffect, useRef, useState } from "react";
 import Button from "../Button";
 import { Formik, Form, Field } from "formik";
@@ -37,6 +38,7 @@ export function Step02({ email, onContinue }: Step02Props) {
   const [resending, setResending] = useState(false);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const supabase = useSupabaseClient();
+  const { captcha, getToken, reset: resetCaptcha } = useCaptcha();
 
   // Start with a 60s cooldown on mount — the user just triggered a send in
   // Step01, so don't let them immediately spam another.
@@ -64,9 +66,12 @@ export function Step02({ email, onContinue }: Step02Props) {
       // Mirror Step01's redirectTo so the resend email lands on the website
       // set-password page instead of the bare root if the user clicks rather
       // than typing the OTP code.
+      const captchaToken = await getToken();
       const { error } = await supabase.auth.resetPasswordForEmail(email, {
         redirectTo: PASSWORD_RESET_REDIRECT_URL,
+        captchaToken,
       });
+      resetCaptcha();
       if (error) throw error;
       setResendCooldown(RESEND_COOLDOWN_SECONDS);
       if (intervalRef.current) clearInterval(intervalRef.current);
@@ -132,6 +137,7 @@ export function Step02({ email, onContinue }: Step02Props) {
     >
       {({ isSubmitting, errors, touched, status, values, setFieldValue, setFieldTouched }) => (
         <Form className="space-y-6">
+          {captcha}
           <Transition
             as="div"
             appear={true}

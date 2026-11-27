@@ -1,4 +1,5 @@
 "use client";
+import { useCaptcha } from "@/components/Captcha";
 import { useEffect, useRef, useState } from "react";
 import Button from "../Button";
 import { Formik, Form, Field } from "formik";
@@ -35,6 +36,7 @@ export function Step01({ onContinue }: Step01Props) {
   const [cooldown, setCooldown] = useState(0);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const supabase = useSupabaseClient();
+  const { captcha, getToken, reset: resetCaptcha } = useCaptcha();
 
   useEffect(() => () => {
     if (intervalRef.current) clearInterval(intervalRef.current);
@@ -73,9 +75,12 @@ export function Step01({ onContinue }: Step01Props) {
           // of typing the code also reach a working flow. Without an explicit
           // redirectTo Supabase falls back to Site URL (bare root), which
           // strands the user.
+          const captchaToken = await getToken();
           const { error } = await supabase.auth.resetPasswordForEmail(values.email, {
             redirectTo: PASSWORD_RESET_REDIRECT_URL,
+            captchaToken,
           });
+          resetCaptcha();
 
           if (error) throw error;
 
@@ -92,6 +97,7 @@ export function Step01({ onContinue }: Step01Props) {
     >
       {({ isSubmitting, errors, touched, status }) => (
         <Form className="space-y-6">
+          {captcha}
           <Transition
             as="div"
             appear

@@ -1,4 +1,5 @@
 import { Formik, Form } from "formik";
+import { useCaptcha } from "@/components/Captcha";
 import { OtpInput } from "../OtpInput";
 import * as Yup from "yup";
 import { Transition } from "@headlessui/react";
@@ -29,6 +30,7 @@ export default function Step02({ onContinue, email }) {
   const [resendCooldown, setResendCooldown] = useState(0);
   const [resendMessage, setResendMessage] = useState<string>();
   const supabase = useSupabaseClient();
+  const { captcha, getToken, reset: resetCaptcha } = useCaptcha();
 
   useEffect(() => {
     if (resendCooldown <= 0) return;
@@ -38,7 +40,13 @@ export default function Step02({ onContinue, email }) {
 
   const handleResend = async () => {
     try {
-      const { error } = await supabase.auth.resend({ type: "signup", email });
+      const captchaToken = await getToken();
+      const { error } = await supabase.auth.resend({
+        type: "signup",
+        email,
+        options: { captchaToken },
+      });
+      resetCaptcha();
       if (error) throw error;
       setResendMessage("Email resent — check your inbox.");
       setResendCooldown(RESEND_COOLDOWN);
@@ -76,6 +84,7 @@ export default function Step02({ onContinue, email }) {
     >
       {({ isSubmitting, errors, touched, status, values, setFieldValue, setFieldTouched }) => (
         <Form className="space-y-6">
+          {captcha}
           <div className="flex items-start gap-3 rounded-lg bg-indigo-50 border border-indigo-100 px-4 py-3">
             <FontAwesomeIcon icon={faEnvelope} className="text-indigo-500 mt-0.5 shrink-0" />
             <p className="text-sm text-indigo-700">

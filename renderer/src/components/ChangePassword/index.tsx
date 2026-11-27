@@ -1,5 +1,6 @@
 "use client";
 
+import { useCaptcha } from "@/components/Captcha";
 import Button from "../Button";
 import { Formik, Form, Field } from "formik";
 import * as Yup from "yup";
@@ -19,6 +20,7 @@ const Schema = Yup.object().shape({
 
 export default function ChangePassword({ onClose }: { onClose: () => void }) {
   const supabase = useSupabaseClient();
+  const { captcha, getToken, reset: resetCaptcha } = useCaptcha();
 
   return (
     <div className="flex min-h-full max-w-md flex-1 flex-col justify-center px-4 py-12">
@@ -46,10 +48,13 @@ export default function ChangePassword({ onClose }: { onClose: () => void }) {
               if (userErr || !userData.user?.email) {
                 throw userErr ?? new Error("No active session.");
               }
+              const captchaToken = await getToken();
               const { error: reauthErr } = await supabase.auth.signInWithPassword({
                 email: userData.user.email,
                 password: values.currentPassword,
+                options: { captchaToken },
               });
+              resetCaptcha();
               if (reauthErr) {
                 toast.error("Current password is incorrect.");
                 return;
@@ -73,6 +78,7 @@ export default function ChangePassword({ onClose }: { onClose: () => void }) {
         >
           {({ isSubmitting, errors, touched, status }) => (
             <Form className="space-y-6">
+              {captcha}
               <div>
                 <label htmlFor="currentPassword" className="block text-sm font-medium leading-6 text-gray-900">
                   Current Password

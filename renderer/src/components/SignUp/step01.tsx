@@ -1,4 +1,5 @@
 import { faCheck, faSpinner } from "@fortawesome/free-solid-svg-icons";
+import { useCaptcha } from "@/components/Captcha";
 import { faEye, faEyeSlash } from "@fortawesome/pro-regular-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Formik, Field, Form, ErrorMessage } from "formik";
@@ -33,6 +34,7 @@ export default function Step01({ onContinue }) {
   const [formErrors, setFormErrors] = useState<string>();
   const [showPassword, setShowPassword] = useState(false);
   const supabase = useSupabaseClient();
+  const { captcha, getToken, reset: resetCaptcha } = useCaptcha();
 
   return (
     <Formik
@@ -48,6 +50,7 @@ export default function Step01({ onContinue }) {
 
         metrics.count("auth.signup_attempt");
         try {
+          const captchaToken = await getToken();
           const { data, error } = await supabase.auth.signUp({
             email: values.email,
             password: values.password,
@@ -55,8 +58,10 @@ export default function Step01({ onContinue }) {
               data: {
                 name: values.name,
               },
+              captchaToken,
             },
           });
+          resetCaptcha();
 
           if (error) {
             throw error;
@@ -90,6 +95,7 @@ export default function Step01({ onContinue }) {
     >
       {({ isSubmitting, errors, touched, status }) => (
         <Form className="space-y-6">
+          {captcha}
           <Transition
             as="div"
             appear={true}

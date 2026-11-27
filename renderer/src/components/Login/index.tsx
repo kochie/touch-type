@@ -1,4 +1,5 @@
 "use client";
+import { useCaptcha } from "@/components/Captcha";
 import Button from "../Button";
 import { Formik, Form, Field } from "formik";
 import * as Yup from "yup";
@@ -29,6 +30,7 @@ const Tick = (
 
 export default function Login({ onSignUp, onContinue, onForgetPassword }) {
   const supabase = useSupabaseClient();
+  const { captcha, getToken, reset: resetCaptcha } = useCaptcha();
 
   return (
     <>
@@ -50,10 +52,13 @@ export default function Login({ onSignUp, onContinue, onForgetPassword }) {
             onSubmit={async (values, { setSubmitting, setStatus }) => {
               metrics.count("auth.signin_attempt");
               try {
+                const captchaToken = await getToken();
                 const { data, error } = await supabase.auth.signInWithPassword({
                   email: values.email,
                   password: values.password,
+                  options: { captchaToken },
                 });
+                resetCaptcha();
 
                 if (error) {
                   throw error;
@@ -73,6 +78,7 @@ export default function Login({ onSignUp, onContinue, onForgetPassword }) {
           >
             {({ isSubmitting, errors, touched, status }) => (
               <Form className="space-y-6">
+                {captcha}
                 <div>
                   <label
                     htmlFor="email"

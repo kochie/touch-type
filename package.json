@@ -38,6 +38,7 @@
   },
   "dependencies": {
     "@js-temporal/polyfill": "^0.5.1",
+    "@marsidev/react-turnstile": "^1.6.3",
     "@sentry/electron": "^8.4.0",
     "app-root-path": "^3.1.0",
     "canvas-confetti": "^1.9.4",
