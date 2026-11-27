@@ -118,6 +118,7 @@ jobs:
           FONTAWESOME_NPM_AUTH_TOKEN: ${{ secrets.FONTAWESOME_NPM_AUTH_TOKEN }}
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.supabase_url }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.supabase_anon_key }}
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
           NEXT_PUBLIC_ACCOUNT_LINK: https://touch-typer.kochie.io/account
           NEXT_PUBLIC_WEBSITE_URL: https://touch-typer.kochie.io
           NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: ${{ secrets.stripe_publishable_key }}
