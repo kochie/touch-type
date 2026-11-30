@@ -1,4 +1,5 @@
 // Native
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import {
@@ -203,6 +204,22 @@ function detectMasDev(): boolean {
   }
 }
 
+// DevTools are off in release builds. They're on for `pnpm dev`, for packages
+// built by the unsigned/dev package scripts (which inject `devTools: true`
+// into the packaged package.json via electron-builder extraMetadata), or when
+// launched with TOUCH_TYPER_DEVTOOLS=1.
+function devToolsEnabled(): boolean {
+  if (isDevMode || process.env["TOUCH_TYPER_DEVTOOLS"] === "1") return true;
+  try {
+    const pkg = JSON.parse(
+      readFileSync(join(app.getAppPath(), "package.json"), "utf8"),
+    );
+    return pkg.devTools === true;
+  } catch {
+    return false;
+  }
+}
+
 // Sets the native macOS menu bar (and a minimal one on other platforms)
 // with a Window submenu so reviewers — and users — can always bring the
 // main window back after closing it. Apple guideline 4 requires this.
@@ -242,6 +259,18 @@ function setupApplicationMenu(mainWindow: BrowserWindow): void {
         { role: "selectAll" as const },
       ],
     },
+    ...(devToolsEnabled()
+      ? [
+          {
+            label: "Developer",
+            submenu: [
+              { role: "reload" as const },
+              { role: "forceReload" as const },
+              { role: "toggleDevTools" as const },
+            ],
+          },
+        ]
+      : []),
     // Window menu — the required entry that lets users re-open the window
     {
       label: "Window",

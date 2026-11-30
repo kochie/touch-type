@@ -12,7 +12,9 @@ import { friendlyAuthError } from "@/lib/auth-errors";
 
 const SignupSchema = Yup.object().shape({
   email: Yup.string().email("Invalid email").required("Required"),
-  password: Yup.string().min(8).required(),
+  password: Yup.string()
+    .min(8, "Password must be at least 8 characters")
+    .required("Required"),
 });
 
 const Spinner = (
@@ -95,6 +97,9 @@ export default function Login({ onSignUp, onContinue, onForgetPassword }) {
                       required
                       className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
                     />
+                    {errors.email && touched.email && (
+                      <p className="mt-1 text-xs text-red-500">{errors.email}</p>
+                    )}
                   </div>
                 </div>
 
@@ -124,6 +129,11 @@ export default function Login({ onSignUp, onContinue, onForgetPassword }) {
                       required
                       className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
                     />
+                    {errors.password && touched.password && (
+                      <p className="mt-1 text-xs text-red-500">
+                        {errors.password}
+                      </p>
+                    )}
                   </div>
                 </div>
 
