@@ -286,16 +286,16 @@ export default function PvPHub() {
       allMatches.flatMap(m => [m.creator_id, m.joiner_id].filter((id): id is string => !!id && id !== user.id))
     )];
     if (ids.length === 0) return;
+    // profiles is owner-only under RLS, so opponents come from a function
+    // that returns just their public fields.
     supabase
-      .from("profiles")
-      .select("id, preferred_username, name, equipped_face, equipped_hat")
-      .in("id", ids)
+      .rpc("get_pvp_opponent_profiles", { p_ids: ids })
       .then(({ data }) => {
         if (!data) return;
         const names: Record<string, string> = {};
         const avatars: Record<string, { face: string; hat: string | null }> = {};
         for (const p of data) {
-          names[p.id] = p.preferred_username || p.name || p.id.slice(0, 8);
+          names[p.id] = p.preferred_username || p.id.slice(0, 8);
           avatars[p.id] = {
             face: p.equipped_face ?? "classic",
             hat: p.equipped_hat ?? null,

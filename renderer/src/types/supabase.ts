@@ -1014,6 +1014,15 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      get_pvp_opponent_profiles: {
+        Args: { p_ids: string[] }
+        Returns: {
+          id: string
+          preferred_username: string | null
+          equipped_face: string | null
+          equipped_hat: string | null
+        }[]
+      }
       forfeit_match: {
         Args: { _match_id: string }
         Returns: {
