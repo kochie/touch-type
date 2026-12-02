@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 import {
   coachMatch,
   coachRun,
+  summariseMatch,
   summariseRun,
 } from "../../renderer/src/lib/companion/coach";
 import type { RunSummary } from "../../renderer/src/lib/companion/types";
@@ -29,6 +30,16 @@ test("a personal best is praised even at 85% accuracy", () => {
 test("a 7-day streak is praised, an 8-day streak is not a milestone", () => {
   expect(coachRun(run({ streakDays: 7 }), null)?.tone).toBe("praise");
   expect(coachRun(run({ streakDays: 8 }), null)).toBeNull();
+});
+
+test("every streak milestone the app's streak display celebrates is praised, and nothing else", () => {
+  // Mirrors STREAK_MILESTONES in lib/streak_hook.tsx
+  for (const days of [7, 14, 30, 50, 100, 150, 200, 365, 500, 1000]) {
+    expect(coachRun(run({ streakDays: days }), null)?.tone).toBe("praise");
+  }
+  for (const days of [1, 6, 60, 99, 364]) {
+    expect(coachRun(run({ streakDays: days }), null)).toBeNull();
+  }
 });
 
 test("accuracy under 90% gets coaching that mentions accuracy", () => {
@@ -85,6 +96,48 @@ test("losing a match coaches without the victory animation and names the margin"
   expect(msg.victory).toBeFalsy();
   expect(msg.tone).toBe("coach");
   expect(msg.text).toContain("14");
+});
+
+const matchRow = (over: Record<string, unknown> = {}) => ({
+  creator_id: "me",
+  joiner_id: "them",
+  winner_id: "me",
+  rounds: [
+    { creator_cpm: 400, joiner_cpm: 380 },
+    { creator_cpm: 412, joiner_cpm: 390 },
+  ],
+  ...over,
+});
+
+test("summariseMatch takes each side's best round from the creator's point of view", () => {
+  expect(summariseMatch(matchRow(), "me")).toEqual({
+    won: true,
+    myBestCpm: 412,
+    opponentBestCpm: 390,
+  });
+});
+
+test("summariseMatch swaps sides when the player is the joiner", () => {
+  expect(summariseMatch(matchRow(), "them")).toEqual({
+    won: false,
+    myBestCpm: 390,
+    opponentBestCpm: 412,
+  });
+});
+
+test("summariseMatch is null for a tie, where nobody won", () => {
+  expect(summariseMatch(matchRow({ winner_id: null }), "me")).toBeNull();
+});
+
+test("summariseMatch is null when a side never posted a score, such as after a forfeit", () => {
+  const forfeit = matchRow({
+    rounds: [{ creator_cpm: 400, joiner_cpm: null }],
+  });
+  expect(summariseMatch(forfeit, "me")).toBeNull();
+});
+
+test("summariseMatch is null for someone who is not in the match", () => {
+  expect(summariseMatch(matchRow(), "stranger")).toBeNull();
 });
 
 test("summariseRun counts misses per key and carries the flags through", () => {

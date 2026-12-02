@@ -33,6 +33,10 @@ import { Result, useResults } from "@/lib/result-provider";
 import { trackFunnelEvent } from "@/lib/analytics";
 import { ModalType, useModal } from "@/lib/modal-provider";
 import { usePvP } from "@/lib/pvp-provider";
+import { useCompanion } from "@/lib/companion/companion-provider";
+import { coachRun, summariseRun } from "@/lib/companion/coach";
+import { useStreak } from "@/lib/streak_hook";
+import { useProfileTimezone } from "@/lib/profile-timezone";
 import clsx from "clsx";
 import confetti from "canvas-confetti";
 
@@ -121,6 +125,9 @@ export default function Tracker({ mode, rightPanel }: { mode?: "code"; rightPane
   const [showTimeElapsed, setShowTimeElapsed] = useState(false);
 
   const { putResult } = useResults();
+  const { say } = useCompanion();
+  const { currentStreak, lastActivityDate } = useStreak();
+  const timeZone = useProfileTimezone();
 
   const [
     { correct, incorrect, time, letters, immutableLetters },
@@ -354,27 +361,31 @@ export default function Tracker({ mode, rightPanel }: { mode?: "code"; rightPane
         // as long as the score itself is meaningful (correct chars typed in
         // measurable time). Earlier code had a `Number.isFinite(prevBest)`
         // guard that silently swallowed every user's first PB.
-        if (settings.confettiOnPersonalBest) {
-          const minutes = time.total("milliseconds") / 60000;
-          const finalNetCpm = minutes > 0 ? correct / minutes : 0;
-          let prevBest = -Infinity;
-          for (const r of resultsRef.current) {
-            if (
-              r.keyboard !== settings.keyboardName ||
-              r.level !== settings.levelName ||
-              r.language !== settings.language ||
-              r.capital !== settings.capital ||
-              r.punctuation !== settings.punctuation ||
-              r.numbers !== settings.numbers ||
-              !!r.codeMode !== effectiveCodeMode ||
-              (effectiveCodeMode && r.codeLang !== settings.codeLang)
-            ) continue;
-            const cpmN = netCpmOf(r);
-            if (cpmN > prevBest) prevBest = cpmN;
-          }
-          if (finalNetCpm > 0 && finalNetCpm > prevBest) {
-            celebratePersonalBest();
-          }
+        // The comparison runs even with confetti off: the companion's coaching
+        // also needs to know whether this was a personal best.
+        const minutes = time.total("milliseconds") / 60000;
+        const finalNetCpm = minutes > 0 ? correct / minutes : 0;
+        let prevBest = -Infinity;
+        // Results are newest first, so the first match is the previous run.
+        let previousRun: Result | null = null;
+        for (const r of resultsRef.current) {
+          if (
+            r.keyboard !== settings.keyboardName ||
+            r.level !== settings.levelName ||
+            r.language !== settings.language ||
+            r.capital !== settings.capital ||
+            r.punctuation !== settings.punctuation ||
+            r.numbers !== settings.numbers ||
+            !!r.codeMode !== effectiveCodeMode ||
+            (effectiveCodeMode && r.codeLang !== settings.codeLang)
+          ) continue;
+          if (!previousRun) previousRun = r;
+          const cpmN = netCpmOf(r);
+          if (cpmN > prevBest) prevBest = cpmN;
+        }
+        const isPersonalBest = finalNetCpm > 0 && finalNetCpm > prevBest;
+        if (settings.confettiOnPersonalBest && isPersonalBest) {
+          celebratePersonalBest();
         }
 
         const savedResultCount = resultsRef.current.length;
@@ -397,6 +408,19 @@ export default function Tracker({ mode, rightPanel }: { mode?: "code"; rightPane
 
         putResult(results);
         if (savedResultCount === 0) trackFunnelEvent("first_test_completed");
+
+        // The streak hook still holds the value from before this run. A run on
+        // a day with no activity yet extends it by one; otherwise it is unchanged.
+        const today = Temporal.Now.plainDateISO(timeZone).toString();
+        const message = coachRun(
+          summariseRun(
+            { correct, incorrect, time: isoTime, keyPresses: finalKeyPresses },
+            isPersonalBest,
+            lastActivityDate === today ? undefined : currentStreak + 1,
+          ),
+          previousRun ? summariseRun(previousRun, false) : null,
+        );
+        if (message) say(message);
         resetWords();
         statsDispatch({ type: "RESET" });
       }

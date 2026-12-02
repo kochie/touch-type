@@ -1,7 +1,9 @@
 import { durationToMinutes } from "../duration";
 import type { CompanionMessage, MatchSummary, RunSummary } from "./types";
 
-const STREAK_MILESTONES = new Set([7, 14, 30, 60, 100, 365]);
+// Mirrors STREAK_MILESTONES in lib/streak_hook.tsx, which can't be imported
+// here without pulling React into this pure module.
+const STREAK_MILESTONES = new Set([7, 14, 30, 50, 100, 150, 200, 365, 500, 1000]);
 const LOW_ACCURACY = 0.9;
 const REPEATED_MISS = 3;
 
@@ -64,6 +66,35 @@ export function coachMatch(match: MatchSummary): CompanionMessage {
     `Lost by ${margin} CPM. Stay patient, accuracy wins close ones.`,
     "coach",
   );
+}
+
+interface MatchInput {
+  creator_id: string;
+  joiner_id: string | null;
+  winner_id: string | null;
+  rounds: { creator_cpm: number | null; joiner_cpm: number | null }[];
+}
+
+/**
+ * The match from one player's point of view, or null when there is nothing
+ * fair to say: they are not in it, nobody won, or a side never posted a score
+ * (a forfeit would otherwise read as "you won by 412 CPM").
+ */
+export function summariseMatch(
+  match: MatchInput,
+  userId: string,
+): MatchSummary | null {
+  const isCreator = match.creator_id === userId;
+  if (!isCreator && match.joiner_id !== userId) return null;
+  if (!match.winner_id) return null;
+
+  const best = (side: "creator_cpm" | "joiner_cpm") =>
+    match.rounds.reduce((top, r) => Math.max(top, r[side] ?? 0), 0);
+  const myBestCpm = best(isCreator ? "creator_cpm" : "joiner_cpm");
+  const opponentBestCpm = best(isCreator ? "joiner_cpm" : "creator_cpm");
+  if (myBestCpm <= 0 || opponentBestCpm <= 0) return null;
+
+  return { won: match.winner_id === userId, myBestCpm, opponentBestCpm };
 }
 
 interface RunInput {
