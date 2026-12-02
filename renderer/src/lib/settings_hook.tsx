@@ -107,6 +107,8 @@ const SettingsContext = createContext({
   confettiOnPersonalBest: true,
   // Accessibility. Per-device (localStorage only), like the startup settings.
   reduceMotion: false,
+  // Avatar companion overlay. Per-device (localStorage only).
+  companion: true,
 });
 
 export const defaultSettings = {
@@ -146,6 +148,7 @@ export const defaultSettings = {
   confettiOnPersonalBest: true,
   // Accessibility. Per-device (localStorage only), like the startup settings.
   reduceMotion: false,
+  companion: true,
 };
 
 type ChangeSettingsAction =
@@ -284,6 +287,10 @@ type ChangeSettingsAction =
   | {
       type: "SET_REDUCE_MOTION";
       reduceMotion: boolean;
+    }
+  | {
+      type: "SET_COMPANION";
+      companion: boolean;
     };
 
 
@@ -479,6 +486,9 @@ const reducer = (
 
     case "SET_REDUCE_MOTION":
       return { ...state, reduceMotion: action.reduceMotion };
+
+    case "SET_COMPANION":
+      return { ...state, companion: action.companion };
 
     default:
       return { ...state };
