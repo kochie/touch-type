@@ -61,11 +61,16 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-${{ runner.arch }}-pnpm-store-
 
+      - name: Authenticate to the FontAwesome registry
+        if: steps.cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: pnpm config set "//npm.fontawesome.com/:_authToken" "$FONTAWESOME_NPM_AUTH_TOKEN"
+        env:
+          FONTAWESOME_NPM_AUTH_TOKEN: ${{ secrets.FONTAWESOME_NPM_AUTH_TOKEN }}
+
       - name: Fetch packages into store
         if: steps.cache.outputs.cache-hit != 'true'
         run: pnpm fetch
-        env:
-          FONTAWESOME_NPM_AUTH_TOKEN: ${{ secrets.FONTAWESOME_NPM_AUTH_TOKEN }}
 
   build:
     name: Build and Upload
