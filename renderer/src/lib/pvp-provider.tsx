@@ -11,6 +11,7 @@ import {
 } from "react";
 import { useSupabase } from "./supabase-provider";
 import { metrics } from "./metrics";
+import { effectiveStatus } from "./pvp-expiry";
 import type { Json, Tables } from "@/types/supabase";
 import { toast } from "sonner";
 
@@ -161,7 +162,11 @@ interface RawMatchWithRounds extends PvPMatchRow {
 }
 
 function hydrate(row: RawMatchWithRounds): PvPMatch {
-  return { ...row, rounds: sortRounds(row.rounds ?? []) };
+  return {
+    ...row,
+    status: effectiveStatus(row.status, row.expires_at, Date.now()),
+    rounds: sortRounds(row.rounds ?? []),
+  };
 }
 
 // Provider -------------------------------------------------------------------
@@ -453,6 +458,10 @@ export function PvPProvider({ children }: { children: ReactNode }) {
   const startRace = useCallback(
     (match: PvPMatch) => {
       if (!user) return;
+      if (effectiveStatus(match.status, match.expires_at, Date.now()) === "expired") {
+        toast.error("This match has expired");
+        return;
+      }
       const round = nextUnracedRound(match, user.id);
       if (!round) {
         toast.error("No rounds left to race in this match");

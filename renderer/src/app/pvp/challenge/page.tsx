@@ -5,6 +5,9 @@ import { metrics } from "@/lib/metrics";
 import { useSearchParams, useRouter } from "next/navigation";
 import { type PvPMatch, usePvP } from "@/lib/pvp-provider";
 import { useSupabase } from "@/lib/supabase-provider";
+import { timeLeft } from "@/lib/pvp-expiry";
+import { useNow } from "@/lib/use-now";
+import { faClock } from "@fortawesome/pro-regular-svg-icons";
 import { AvatarComposite } from "@/components/avatars/AvatarComposite";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -32,6 +35,7 @@ function ChallengePageInner() {
   const [error, setError] = useState<string | null>(null);
   const [myAvatar, setMyAvatar] = useState<{ face: string; hat: string | null } | null>(null);
   const [cheering, setCheering] = useState(false);
+  const now = useNow();
 
   const iWon = match?.status === "completed" && !!user && match.winner_id === user.id;
   useEffect(() => {
@@ -308,6 +312,22 @@ function ChallengePageInner() {
             ? "Pick your moment — you can race now or come back later. The other side won't see your score until they finish theirs."
             : "We'll show you the result once they finish their race."}
         </p>
+        {(() => {
+          const remaining = timeLeft(match.expires_at, now);
+          return (
+            <p
+              className={clsx(
+                "mt-3 flex items-center justify-center gap-1.5 text-sm",
+                !remaining || remaining.urgent
+                  ? "font-semibold text-red-700 dark:text-red-400"
+                  : "text-gray-500 dark:text-gray-400",
+              )}
+            >
+              <FontAwesomeIcon icon={faClock} className="w-3.5 h-3.5" />
+              {remaining ? `Expires in ${remaining.label.replace(/ left$/, "")}` : "This match has expired"}
+            </p>
+          );
+        })()}
       </div>
 
       {/* Round-by-round running scoreboard (best-of-N only) */}
