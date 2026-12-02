@@ -4,6 +4,8 @@ export interface CompanionMessage {
   text: string;
   tone: CompanionTone;
   source: "rules" | "ai";
+  /** Stable id of the rule that produced this, so a changed number is still a repeat. */
+  rule?: string;
   /** Play the avatar's one-shot victory animation as the bubble appears. */
   victory?: boolean;
 }

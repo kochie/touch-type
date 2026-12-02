@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 import {
   coachMatch,
   coachRun,
+  streakAfterRun,
   summariseMatch,
   summariseRun,
 } from "../../renderer/src/lib/companion/coach";
@@ -164,4 +165,53 @@ test("summariseRun counts misses per key and carries the flags through", () => {
     personalBest: true,
     streakDays: 14,
   });
+});
+
+test("a missed space, enter or tab is named in words, not left blank", () => {
+  expect(coachRun(run({ missedKeys: { " ": 3 } }), null)?.text).toContain("Space");
+  expect(coachRun(run({ missedKeys: { "\n": 3 } }), null)?.text).toContain("Enter");
+  expect(coachRun(run({ missedKeys: { "\t": 3 } }), null)?.text).toContain("Tab");
+});
+
+test("each rule has a stable id, so a changed percentage or count is still the same rule", () => {
+  expect(coachRun(run({ correct: 87, incorrect: 13 }), null)?.rule).toBe("low-accuracy");
+  expect(coachRun(run({ correct: 88, incorrect: 12 }), null)?.rule).toBe("low-accuracy");
+  expect(coachRun(run({ missedKeys: { z: 3 } }), null)?.rule).toBe("missed-key");
+  expect(coachRun(run({ missedKeys: { z: 5 } }), null)?.rule).toBe("missed-key");
+  expect(coachRun(run({ personalBest: true }), null)?.rule).toBe("personal-best");
+  expect(coachRun(run({ streakDays: 7 }), null)?.rule).toBe("streak");
+  expect(coachRun(run({ netCpm: 300 }), run({ netCpm: 280 }))?.rule).toBe("faster");
+});
+
+test("a match won with a slower best round does not claim a CPM margin", () => {
+  const msg = coachMatch({ won: true, myBestCpm: 400, opponentBestCpm: 450 });
+  expect(msg.victory).toBe(true);
+  expect(msg.text).not.toMatch(/by \d/);
+});
+
+test("a match lost with a faster best round does not claim a CPM margin", () => {
+  const msg = coachMatch({ won: false, myBestCpm: 450, opponentBestCpm: 400 });
+  expect(msg.tone).toBe("coach");
+  expect(msg.text).not.toMatch(/by \d/);
+});
+
+test("a dead-level best round never reads as a margin of zero", () => {
+  expect(coachMatch({ won: true, myBestCpm: 400, opponentBestCpm: 400 }).text).not.toMatch(/by \d/);
+});
+
+test("summariseMatch is null when the match ended by forfeit, even if scores exist", () => {
+  expect(summariseMatch(matchRow({ forfeited_by: "them" }), "me")).toBeNull();
+});
+
+test("streakAfterRun leaves the streak alone when the player already practised today", () => {
+  expect(streakAfterRun("2026-12-02", "2026-12-02", "2026-12-01", 5)).toBeUndefined();
+});
+
+test("streakAfterRun extends the streak when the last activity was yesterday", () => {
+  expect(streakAfterRun("2026-12-01", "2026-12-02", "2026-12-01", 6)).toBe(7);
+});
+
+test("streakAfterRun restarts at 1 after a gap, even if the stored streak is stale", () => {
+  expect(streakAfterRun("2026-11-28", "2026-12-02", "2026-12-01", 6)).toBe(1);
+  expect(streakAfterRun(null, "2026-12-02", "2026-12-01", 0)).toBe(1);
 });

@@ -34,7 +34,7 @@ import { trackFunnelEvent } from "@/lib/analytics";
 import { ModalType, useModal } from "@/lib/modal-provider";
 import { usePvP } from "@/lib/pvp-provider";
 import { useCompanion } from "@/lib/companion/companion-provider";
-import { coachRun, summariseRun } from "@/lib/companion/coach";
+import { coachRun, streakAfterRun, summariseRun } from "@/lib/companion/coach";
 import { useStreak } from "@/lib/streak_hook";
 import { useProfileTimezone } from "@/lib/profile-timezone";
 import clsx from "clsx";
@@ -409,18 +409,25 @@ export default function Tracker({ mode, rightPanel }: { mode?: "code"; rightPane
         putResult(results);
         if (savedResultCount === 0) trackFunnelEvent("first_test_completed");
 
-        // The streak hook still holds the value from before this run. A run on
-        // a day with no activity yet extends it by one; otherwise it is unchanged.
-        const today = Temporal.Now.plainDateISO(timeZone).toString();
+        // The streak hook still holds the value from before this run, and the
+        // stored streak doesn't decay after a gap, so work from the dates.
+        const today = Temporal.Now.plainDateISO(timeZone);
         const message = coachRun(
           summariseRun(
             { correct, incorrect, time: isoTime, keyPresses: finalKeyPresses },
             isPersonalBest,
-            lastActivityDate === today ? undefined : currentStreak + 1,
+            streakAfterRun(
+              lastActivityDate,
+              today.toString(),
+              today.subtract({ days: 1 }).toString(),
+              currentStreak,
+            ),
           ),
           previousRun ? summariseRun(previousRun, false) : null,
         );
-        if (message) say(message);
+        // A silent run (null) clears the repeat memory so a later line isn't
+        // swallowed as a repeat of one spoken runs ago.
+        say(message, { runEnded: true });
         resetWords();
         statsDispatch({ type: "RESET" });
       }

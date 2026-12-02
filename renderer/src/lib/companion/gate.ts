@@ -1,6 +1,18 @@
 /** A bubble must be on screen this long before a keystroke can dismiss it. */
 export const MIN_VISIBLE_MS = 300;
 
+/** A message is the same message when its rule is, however its numbers differ. */
+export function messageKey(message: { text: string; rule?: string }): string {
+  return message.rule ?? message.text;
+}
+
+/** How long after a keystroke the player still counts as in the middle of a run. */
+export const TYPING_GRACE_MS = 1500;
+
+export function isTypingNow(lastKeyAtMs: number | null, nowMs: number): boolean {
+  return lastKeyAtMs !== null && nowMs - lastKeyAtMs < TYPING_GRACE_MS;
+}
+
 export function isRepeat(lastText: string | null, text: string): boolean {
   return lastText === text;
 }

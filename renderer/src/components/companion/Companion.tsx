@@ -10,6 +10,7 @@ import Modal from "@/components/Modal";
 import { AvatarComposite } from "@/components/avatars/AvatarComposite";
 import { AvatarPicker } from "@/components/avatars/AvatarPicker";
 import { useSupabase } from "@/lib/supabase-provider";
+import { ModalType, useModal } from "@/lib/modal-provider";
 import { useSettings } from "@/lib/settings_hook";
 import { isPremiumPlan, usePlan } from "@/lib/plan_hook";
 import { metrics } from "@/lib/metrics";
@@ -49,7 +50,8 @@ export default function Companion() {
 
   const [face, setFace] = useState("classic");
   const [hat, setHat] = useState<string | null>(null);
-  const [pickerOpen, setPickerOpen] = useState(false);
+  const { modal, setModal } = useModal();
+  const pickerOpen = modal === ModalType.AVATAR_PICKER;
   const [viewport, setViewport] = useState<{ w: number; h: number } | null>(null);
   const [fraction, setFraction] = useState<Fraction>(() => parseStoredFraction(null));
   const [dragPoint, setDragPoint] = useState<Point | null>(null);
@@ -126,11 +128,11 @@ export default function Companion() {
   );
 
   const closePicker = useCallback(() => {
-    setPickerOpen(false);
+    setModal(ModalType.NONE);
     // Once the dialog has finished leaving, make sure nothing is left holding
     // focus, so the next keystroke goes straight to the typing screen.
     window.setTimeout(() => (document.activeElement as HTMLElement | null)?.blur?.(), 250);
-  }, []);
+  }, [setModal]);
 
   if (!visible || !viewport) return null;
 
@@ -183,7 +185,7 @@ export default function Companion() {
       }
       metrics.count("companion.dragged");
     } else {
-      setPickerOpen(true);
+      setModal(ModalType.AVATAR_PICKER);
       metrics.count("companion.clicked");
     }
   };

@@ -2,6 +2,8 @@ import { test, expect } from "@playwright/test";
 import {
   claimOnce,
   isRepeat,
+  isTypingNow,
+  messageKey,
   shouldDismissOnKey,
 } from "../../renderer/src/lib/companion/gate";
 
@@ -32,4 +34,15 @@ test("claimOnce treats different keys independently", () => {
   const seen = new Set<string>();
   expect(claimOnce(seen, "match-1")).toBe(true);
   expect(claimOnce(seen, "match-2")).toBe(true);
+});
+
+test("a message is identified by its rule when it has one, otherwise by its text", () => {
+  expect(messageKey({ text: "Accuracy was 87%", rule: "low-accuracy" })).toBe("low-accuracy");
+  expect(messageKey({ text: "You unlocked a hat" })).toBe("You unlocked a hat");
+});
+
+test("typing counts as in progress for a moment after the last key", () => {
+  expect(isTypingNow(1000, 1000 + 1499)).toBe(true);
+  expect(isTypingNow(1000, 1000 + 1500)).toBe(false);
+  expect(isTypingNow(null, 5000)).toBe(false);
 });
