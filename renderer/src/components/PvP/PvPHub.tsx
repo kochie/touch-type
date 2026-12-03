@@ -10,7 +10,7 @@ import {
   faUserSlash,
   faRightToBracket,
 } from "@fortawesome/pro-duotone-svg-icons";
-import { faPencil } from "@fortawesome/pro-regular-svg-icons";
+import { faClock, faPencil } from "@fortawesome/pro-regular-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import clsx from "clsx";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -19,6 +19,8 @@ import PageHeader from "@/components/PageHeader";
 import Modal from "@/components/Modal";
 import LeaderboardTab from "./LeaderboardTab";
 import { formatDistanceToNow } from "@/lib/relative-time";
+import { effectiveStatus, timeLeft } from "@/lib/pvp-expiry";
+import { useNow } from "@/lib/use-now";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { isPremiumPlan, usePlan } from "@/lib/plan_hook";
@@ -82,9 +84,16 @@ function ArenaMatchRow({ match, userId, usernameMap, avatarMap }: ArenaMatchRowP
     (r) => (isCreator ? r.creator_completed_at : r.joiner_completed_at) === null,
   );
 
+  const now = useNow();
+  const status = effectiveStatus(match.status, match.expires_at, now);
+  const remaining = isTerminalStatus(status) ? null : timeLeft(match.expires_at, now);
+
   let statusLabel: string;
   let statusClass: string;
-  if (match.status === "completed") {
+  if (status === "expired" || status === "cancelled") {
+    statusLabel = status === "expired" ? "EXPIRED" : "CANCELLED";
+    statusClass = "bg-inset text-fg-muted border border-slate-600/40";
+  } else if (status === "completed") {
     const cpmStr = myBest != null ? ` · ${myBest.toFixed(0)} CPM` : "";
     statusLabel = isWinner ? `WON ${myWins}-${oppWins}${cpmStr}` : `LOST ${myWins}-${oppWins}${cpmStr}`;
     statusClass = isWinner
@@ -105,7 +114,7 @@ function ArenaMatchRow({ match, userId, usernameMap, avatarMap }: ArenaMatchRowP
     match.best_of === 1 ? "Single race" : `Best of ${match.best_of}`;
 
   const handleClick = () => {
-    if (!isTerminalStatus(match.status) && hasUnracedRound) {
+    if (!isTerminalStatus(status) && hasUnracedRound) {
       startRace(match);
       router.push("/");
     } else {
@@ -122,6 +131,17 @@ function ArenaMatchRow({ match, userId, usernameMap, avatarMap }: ArenaMatchRowP
       <div className="flex-1 min-w-0">
         <p className="text-sm font-semibold text-fg truncate">{opponentName}</p>
         <p className="text-xs text-fg-subtle">{wordCount} words · {langLabel} · {levelLabel} · {formatLabel}</p>
+        {remaining && (
+          <p
+            className={clsx(
+              "mt-0.5 flex items-center gap-1 text-xs",
+              remaining.urgent ? "font-semibold text-red-700 dark:text-red-400" : "text-fg-subtle",
+            )}
+          >
+            <FontAwesomeIcon icon={faClock} className="w-3 h-3" />
+            Expires in {remaining.label.replace(/ left$/, "")}
+          </p>
+        )}
       </div>
       <span className={clsx("flex-shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full", statusClass)}>
         {statusLabel}

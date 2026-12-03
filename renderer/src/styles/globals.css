@@ -202,3 +202,12 @@ html[data-reduce-motion="true"] *::after {
   scroll-behavior: auto !important;
 }
 html[data-reduce-motion="true"] .av-spark { animation: none !important; opacity: 0; }
+
+/* Avatar companion: a very slow, very small breathing movement. */
+@keyframes companion-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2px) scale(1.025); }
+}
+.companion-breathe { animation: companion-breathe 3.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .companion-breathe { animation: none; } }
+html[data-reduce-motion="true"] .companion-breathe { animation: none !important; }

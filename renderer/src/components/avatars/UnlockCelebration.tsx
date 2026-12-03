@@ -6,6 +6,7 @@ import { useSupabase } from "@/lib/supabase-provider";
 import { useResults } from "@/lib/result-provider";
 import { usePlan, isPremiumPlan } from "@/lib/plan_hook";
 import { useStreak } from "@/lib/streak_hook";
+import { useCompanion } from "@/lib/companion/companion-provider";
 import { useSettings } from "@/lib/settings_hook";
 import { FACES, HATS, PERFECT_MIN_CORRECT, type AvatarStats } from "@/lib/avatars";
 import { diffUnlocks, premiumJustActivated, unlockedIds } from "@/lib/avatar-unlocks";
@@ -65,6 +66,7 @@ export function UnlockCelebration() {
   const plan = usePlan();
   const { reduceMotion } = useSettings();
   const { longestStreak, lastActivityDate } = useStreak();
+  const { say } = useCompanion();
   const isPremium = isPremiumPlan(plan);
   const [burst, setBurst] = useState(0);
   const [pvp, setPvp] = useState<{ gamesPlayed: number; wins: number } | null>(null);
@@ -127,8 +129,16 @@ export function UnlockCelebration() {
         description: earned.map(nameOf).join(", "),
         duration: 7000,
       });
+      say({
+        text:
+          earned.length === 1
+            ? `You unlocked ${nameOf(earned[0])}. Click me to try it on.`
+            : `${earned.length} new avatar items unlocked. Click me to try them on.`,
+        tone: "unlock",
+        source: "rules",
+      });
     }
-  }, [userId, pvp, perfectKey, isPremium, plan, longestStreak, lastActivityDate, reduceMotion]);
+  }, [userId, pvp, perfectKey, isPremium, plan, longestStreak, lastActivityDate, reduceMotion, say]);
 
   return burst ? <Confetti key={burst} onDone={() => setBurst(0)} /> : null;
 }

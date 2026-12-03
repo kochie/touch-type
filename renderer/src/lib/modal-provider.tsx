@@ -28,6 +28,9 @@ export enum ModalType {
   PRACTICE_SETTINGS = "PRACTICE_SETTINGS",
   STREAK_FREEZE_PURCHASE = "STREAK_FREEZE_PURCHASE",
   PREMIUM_PURCHASE = "PREMIUM_PURCHASE",
+  // Opened by the avatar companion. Registering as a modal is what makes the
+  // typing screen ignore keystrokes while the picker is up.
+  AVATAR_PICKER = "AVATAR_PICKER",
   NONE = "NONE",
 }
 
