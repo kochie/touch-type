@@ -3,7 +3,8 @@
 
 import { useRef, type FC } from "react";
 import { getFace, getHat } from "@/lib/avatars";
-import { ArcadePortrait, hasArcadePortrait } from "./ArcadePortrait";
+import { ArcadePortrait } from "./ArcadePortrait";
+import { hasArcadePortrait } from "./arcade-roster";
 import { PixelSprite } from "./PixelSprite";
 import { FACE_ANIMATIONS } from "./sprite-frames";
 import { VICTORY_ANIMATIONS } from "./sprite-victory";

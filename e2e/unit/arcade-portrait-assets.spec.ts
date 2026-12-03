@@ -1,14 +1,19 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
+import { ARCADE_CONCEPTS, ARCADE_ROSTER, hasArcadePortrait } from "../../renderer/src/components/avatars/arcade-roster";
 
 const art = join(process.cwd(), "renderer/public/avatars/arcade-club");
 
-for (const [character, duration] of [
-  ["ghost", 3200],
-  ["nerd", 4200],
-  ["goldbot", 5000],
-] as const) {
+const originalDurations: Partial<Record<string, number>> = { ghost: 3200, nerd: 4200, goldbot: 5000 };
+
+test("cold character concepts do not resolve as equippable portraits", () => {
+  for (const { face } of ARCADE_CONCEPTS) expect(hasArcadePortrait(face)).toBe(false);
+  expect(hasArcadePortrait("custom")).toBe(false);
+});
+
+for (const character of [...ARCADE_ROSTER, ...ARCADE_CONCEPTS.map(({ face }) => face)]) {
+  const duration = originalDurations[character] ?? 4700;
   test(`${character} has a 128 px still and a looping idle`, () => {
     const still = readFileSync(join(art, `${character}.png`));
     expect(still.toString("ascii", 12, 16)).toBe("IHDR");
