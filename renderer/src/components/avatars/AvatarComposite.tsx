@@ -3,6 +3,7 @@
 
 import { useRef, type FC } from "react";
 import { getFace, getHat } from "@/lib/avatars";
+import { ArcadePortrait, hasArcadePortrait } from "./ArcadePortrait";
 import { PixelSprite } from "./PixelSprite";
 import { FACE_ANIMATIONS } from "./sprite-frames";
 import { VICTORY_ANIMATIONS } from "./sprite-victory";
@@ -27,6 +28,8 @@ interface AvatarCompositeProps {
   size?: number;
   /** idle: always animating, hover: animates while the pointer is over it, off: still. */
   motion?: AvatarMotion;
+  /** Play the larger Arcade Club idle in a dedicated preview, not on badges. */
+  arcadeIdle?: boolean;
   /** Pin a specific animation frame (debug tooling). Overrides the clock. */
   frame?: number;
   /** Which animation `frame` indexes into (debug tooling). */
@@ -36,7 +39,34 @@ interface AvatarCompositeProps {
   onVictoryEnd?: () => void;
 }
 
-export function AvatarComposite({
+export function AvatarComposite({ arcadeIdle, ...props }: AvatarCompositeProps) {
+  const face = getFace(props.face);
+  const fallback = <LegacyAvatar {...props} />;
+
+  // The new art does not have hat layers or authored victory poses yet.
+  if (
+    hasArcadePortrait(face.slug) &&
+    getHat(props.hat).slug === "none" &&
+    props.frame === undefined &&
+    props.animation !== "victory" &&
+    !props.victory
+  ) {
+    return (
+      <ArcadePortrait
+        key={face.slug}
+        face={face.slug}
+        name={face.name}
+        size={props.size}
+        animate={!!arcadeIdle && (props.motion ?? "idle") === "idle"}
+        fallback={fallback}
+      />
+    );
+  }
+
+  return fallback;
+}
+
+function LegacyAvatar({
   face,
   hat = null,
   size = 40,

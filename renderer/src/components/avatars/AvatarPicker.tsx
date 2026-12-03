@@ -191,7 +191,7 @@ export function AvatarPicker({
       <div className="flex gap-6">
         {/* Preview */}
         <div className="flex h-fit w-48 shrink-0 flex-col items-center gap-2 rounded-xl bg-slate-900 p-4">
-          <AvatarComposite face={shownFace} hat={shownHat} size={112} />
+          <AvatarComposite face={shownFace} hat={shownHat} size={112} arcadeIdle />
           <p
             className={`text-center text-[10px] font-semibold uppercase tracking-widest ${
               previewLocked ? "text-amber-400" : "text-slate-500"
