@@ -1,0 +1,155 @@
+name: Arcade Club macOS TestFlight
+on:
+  push:
+    branches: [alfred/arcade-idle-testflight]
+permissions:
+  contents: read
+concurrency:
+  group: arcade-idle-testflight
+  cancel-in-progress: false
+jobs:
+  reserve:
+    uses: ./.github/workflows/reserve-app-store-build-number.yml
+    secrets:
+      REPO_VARIABLES_PAT: ${{ secrets.GH_TOKEN_FOR_VARIABLES }}
+  build:
+    name: Build, upload and check TestFlight
+    needs: reserve
+    runs-on: macos-26
+    timeout-minutes: 75
+    env:
+      BUNDLE_VERSION: ${{ needs.reserve.outputs.build_number }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          version: latest
+          run_install: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: latest
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - name: Configure build tools
+        shell: bash
+        env:
+          FONTAWESOME_NPM_AUTH_TOKEN: ${{ secrets.FONTAWESOME_NPM_AUTH_TOKEN }}
+        run: |
+          set -euo pipefail
+          pnpm config set "//npm.fontawesome.com/:_authToken" "$FONTAWESOME_NPM_AUTH_TOKEN"
+          sudo xcode-select -s /Applications/Xcode_26.2.app
+          xcodebuild -runFirstLaunch
+      - name: Build and test
+        shell: bash
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.supabase_url }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.supabase_anon_key }}
+          NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: ${{ secrets.stripe_publishable_key }}
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
+          NEXT_PUBLIC_ACCOUNT_LINK: https://touch-typer.kochie.io/account
+          NEXT_PUBLIC_WEBSITE_URL: https://touch-typer.kochie.io
+        run: |
+          set -euo pipefail
+          pnpm install --frozen-lockfile
+          pnpm test:unit
+          node -e 'const fs=require("fs"), p=require("./package.json"); p.version=p.version.replace(/-.*$/,"")+"-beta."+process.env.BUNDLE_VERSION; fs.writeFileSync("package.json",JSON.stringify(p,null,2)+"\n");'
+          pnpm run build
+      - name: Package Mac App Store build without release publishing
+        shell: bash
+        env:
+          MAC_LINK: ${{ secrets.mac_certs }}
+          MAC_KEY_PASSWORD: ${{ secrets.mac_certs_password }}
+          CHANNEL: beta
+        run: |
+          set -euo pipefail
+          test -n "$MAC_LINK"
+          pnpm exec electron-builder --config electron-builder.ts --mac mas --universal --publish never
+          pkg=$(find dist/mas-universal -maxdepth 1 -name '*.pkg' -print -quit)
+          test -n "$pkg"
+          pkgutil --check-signature "$pkg"
+          echo "MAS_PKG=$pkg" >> "$GITHUB_ENV"
+      - name: Validate and upload the build to App Store Connect
+        shell: bash
+        env:
+          API_KEY_BASE64: ${{ secrets.api_key }}
+          API_KEY_ID: ${{ secrets.api_key_id }}
+          API_ISSUER_ID: ${{ secrets.api_key_issuer_id }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p private_keys
+          key="private_keys/AuthKey_$API_KEY_ID.p8"
+          trap 'rm -f "$key"' EXIT
+          test -n "$API_KEY_ID" && test -n "$API_ISSUER_ID" && test -n "$API_KEY_BASE64"
+          printf '%s' "$API_KEY_BASE64" | base64 --decode --output "$key"
+          for operation in validate-app upload-app; do
+            log="$RUNNER_TEMP/altool-$operation.log"
+            xcrun altool "--$operation" -f "$MAS_PKG" --type macos --apiKey "$API_KEY_ID" --apiIssuer "$API_ISSUER_ID" 2>&1 | tee "$log"
+            if grep -qiE 'VERIFY FAILED|UPLOAD FAILED|Failed to (validate|upload)' "$log"; then
+              exit 1
+            fi
+          done
+          echo "Apple accepted Touch Typer Mac build $BUNDLE_VERSION for processing."
+      - name: Check Apple processing and internal TestFlight state
+        shell: bash
+        env:
+          API_KEY_BASE64: ${{ secrets.api_key }}
+          API_KEY_ID: ${{ secrets.api_key_id }}
+          API_ISSUER_ID: ${{ secrets.api_key_issuer_id }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { writeFileSync } from "node:fs";
+          import { sign } from "node:crypto";
+          import { setTimeout as delay } from "node:timers/promises";
+          const {API_KEY_BASE64, API_KEY_ID, API_ISSUER_ID, BUNDLE_VERSION, GITHUB_STEP_SUMMARY} = process.env;
+          const key = Buffer.from(API_KEY_BASE64, "base64");
+          const b64 = o => Buffer.from(JSON.stringify(o)).toString("base64url");
+          const jwt = () => {
+            const iat = Math.floor(Date.now() / 1000);
+            const message = b64({alg:"ES256", kid:API_KEY_ID, typ:"JWT"}) + "." +
+              b64({iss:API_ISSUER_ID, iat, exp:iat+300, aud:"appstoreconnect-v1"});
+            return message + "." + sign("sha256", Buffer.from(message), {key, dsaEncoding:"ieee-p1363"}).toString("base64url");
+          };
+          const api = async (path, params={}) => {
+            const url = new URL(path, "https://api.appstoreconnect.apple.com/v1/");
+            url.search = new URLSearchParams(params).toString();
+            const r = await fetch(url, {headers:{Authorization:"Bearer "+jwt()},signal:AbortSignal.timeout(15000)});
+            if (!r.ok) throw Error("App Store Connect status lookup returned HTTP " + r.status);
+            return r.json();
+          };
+          const report = text => {
+            console.log(text);
+            writeFileSync(GITHUB_STEP_SUMMARY,text+"\n",{flag:"a"});
+          };
+          try {
+            const {data: apps} = await api("apps", {"filter[bundleId]":"io.kochie.touch-typer","fields[apps]":"bundleId"});
+            if (apps.length !== 1) throw Error("Could not uniquely identify the Touch Typer Mac app");
+            const app = apps[0].id;
+            for (let i=0;i<26;i++) {
+              const {data: builds, included=[]} = await api("builds",{"filter[app]":app,"filter[version]":BUNDLE_VERSION,
+                "filter[preReleaseVersion.platform]":"MAC_OS",include:"buildBetaDetail",
+                "fields[builds]":"version,processingState,buildBetaDetail",
+                "fields[buildBetaDetails]":"internalBuildState"});
+              const build = builds[0], state = build?.attributes.processingState;
+              const betaId = build?.relationships?.buildBetaDetail?.data?.id;
+              const beta = included.find(item=>item.id===betaId)?.attributes.internalBuildState;
+              console.log("Build "+BUNDLE_VERSION+": "+(state ?? "not indexed")+", internal TestFlight: "+(beta ?? "not available"));
+              const suffix = " (App Store Connect app "+app+")";
+              if (state==="FAILED" || state==="INVALID" || beta==="PROCESSING_EXCEPTION" || beta==="MISSING_EXPORT_COMPLIANCE") {
+                 report("Touch Typer Mac build "+BUNDLE_VERSION+" needs attention: "+(beta ?? state)+suffix);
+                 process.exitCode=1;
+                 break;
+              }
+              if (state==="VALID" && (beta==="IN_BETA_TESTING" || beta==="READY_FOR_BETA_TESTING")) {
+                 report("Touch Typer Mac build "+BUNDLE_VERSION+" has processed: "+beta+suffix);
+                 break;
+              }
+              if (i===25) report("Touch Typer Mac build "+BUNDLE_VERSION+" was uploaded. Apple has not confirmed it ready within this check"+suffix+".");
+              else await delay(60000);
+            }
+          } catch (error) {
+            report("Touch Typer Mac build "+BUNDLE_VERSION+" was uploaded. Could not verify Apple's TestFlight status: "+error.message);
+          }
+          NODE
