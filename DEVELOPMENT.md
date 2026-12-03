@@ -774,3 +774,7 @@ The `.github/workflows/supabase-deploy.yml` workflow automatically deploys Supab
 ### Manual Deployment
 
 You can also trigger the workflow manually from the Actions tab using `workflow_dispatch`.
+
+### Arcade Club idle preview
+
+Open the PvP avatar picker and preview any existing character with **No hat**. Ice and Snow appear under **Arcade Club concepts**: they preview without changing the equipped avatar or unlocking a new one. The large preview uses the full idle; small badges use the still. Turn on Reduce Motion in the app or OS to check that the preview stays still. Hats and victory poses retain the legacy renderer until equivalent art has been authored.
