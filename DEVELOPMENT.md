@@ -774,3 +774,19 @@ The `.github/workflows/supabase-deploy.yml` workflow automatically deploys Supab
 ### Manual Deployment
 
 You can also trigger the workflow manually from the Actions tab using `workflow_dispatch`.
+
+### Async challenge ghost
+
+Apply the backend migration `20261203070355_pvp_round_ghosts.sql` to a
+development Supabase database that already has the PvP v4
+`pvp_matches` and `pvp_games` schema before testing this feature.
+The migration is additive: the result RPC and scoring rules are unchanged.
+Clients with no replay (including older runs or an unmigrated backend)
+play a regular challenge.
+
+Smoke test with two signed-in users: finish the first run, then open
+the same round as the other participant. A violet caret should replay the
+first player's pace, starting on the second player's first accepted
+character. Check that backspaces move the ghost backwards, the toggle
+hides the ghost without pausing it, and the results still reconcile.
+Run the replay unit specs with `pnpm test:unit pvp-ghost`.

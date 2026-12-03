@@ -33,6 +33,9 @@ import { Result, useResults } from "@/lib/result-provider";
 import { trackFunnelEvent } from "@/lib/analytics";
 import { ModalType, useModal } from "@/lib/modal-provider";
 import { usePvP } from "@/lib/pvp-provider";
+import { useSupabase } from "@/lib/supabase-provider";
+import { makeGhostRecorder } from "@/lib/pvp-ghost";
+import { useOpponentGhost } from "@/lib/use-pvp-ghost";
 import clsx from "clsx";
 import confetti from "canvas-confetti";
 
@@ -111,6 +114,10 @@ export default function Tracker({ mode, rightPanel }: { mode?: "code"; rightPane
   const { modal } = useModal();
   const router = useRouter();
   const { currentRace, completeRound } = usePvP();
+  const { user } = useSupabase();
+  const [showGhost, setShowGhost] = useState(true);
+  const [ghostStart, setGhostStart] = useState<{ roundId: string; at: number } | null>(null);
+  const ghostRecorder = useRef<{ roundId: string; recorder: ReturnType<typeof makeGhostRecorder> } | null>(null);
 
   const [words, setWords] = useState("");
   const [wordList] = useWords();
@@ -129,6 +136,32 @@ export default function Tracker({ mode, rightPanel }: { mode?: "code"; rightPane
 
   // Get the current text based on mode
   const currentText = effectiveCodeMode ? currentSnippet : words;
+
+  const ghostRoundId = effectiveCodeMode ? undefined : currentRace?.round.id;
+  const opponentId = currentRace && user
+    ? currentRace.match.creator_id === user.id
+      ? currentRace.match.joiner_id
+      : currentRace.match.creator_id
+    : null;
+  const { available: ghostAvailable, position: ghostPosition } = useOpponentGhost(
+    ghostRoundId,
+    opponentId,
+    ghostRoundId && currentRace ? currentRace.round.word_set.join(" ").length : 0,
+    ghostStart?.roundId === ghostRoundId ? ghostStart?.at ?? null : null,
+    showGhost,
+  );
+
+  const recordGhostPosition = (position: number) => {
+    if (!ghostRoundId) return;
+    const now = performance.now();
+    if (ghostRecorder.current?.roundId !== ghostRoundId) {
+      // A backspace on an empty passage doesn't start the clock.
+      if (position !== 1) return;
+      ghostRecorder.current = { roundId: ghostRoundId, recorder: makeGhostRecorder() };
+      setGhostStart({ roundId: ghostRoundId, at: now });
+    }
+    ghostRecorder.current.recorder.record(now, position);
+  };
 
   const resetWords = useCallback(async () => {
     // PvP mode: word_set is locked per-round at match creation; never re-sample.
@@ -211,6 +244,8 @@ export default function Tracker({ mode, rightPanel }: { mode?: "code"; rightPane
   };
 
   const keyDown = (e: KeyboardEvent, ctx: CanvasRenderingContext2D) => {
+    if (ghostAvailable && (e.key === "Tab" ||
+      (e.target instanceof HTMLElement && e.target.closest('[data-testid="pvp-ghost-toggle"]')))) return;
     if (modal !== ModalType.NONE) {
       return;
     }
@@ -219,6 +254,7 @@ export default function Tracker({ mode, rightPanel }: { mode?: "code"; rightPane
     if (e.key === "Shift") return;
 
     if (e.key === "Backspace") {
+      if (letters.length > 0) recordGhostPosition(letters.length - 1);
       statsDispatch({ type: "BACKSPACE" });
       return;
     }
@@ -317,6 +353,7 @@ export default function Tracker({ mode, rightPanel }: { mode?: "code"; rightPane
       }
     }
 
+    recordGhostPosition(letters.length + 1);
     checkCompletion();
   };
 
@@ -340,6 +377,9 @@ export default function Tracker({ mode, rightPanel }: { mode?: "code"; rightPane
           incorrect,
           time: isoTime,
           key_presses: finalKeyPresses,
+          ghost_points: ghostRecorder.current?.roundId === ghostRoundId
+            ? ghostRecorder.current?.recorder.finish(currentText.length)
+            : null,
         }).then((updated) => {
           if (updated) {
             router.push(`/pvp/challenge?id=${updated.id}`);
@@ -441,31 +481,78 @@ export default function Tracker({ mode, rightPanel }: { mode?: "code"; rightPane
   // PvP banner moved out of Tracker — rendered in app/Providers.tsx alongside
   // the Menu so it never grows the centered race UI past viewport height.
 
-  // Render the text display for non-code (word practice) mode
-  const renderTextDisplay = () => (
-    <div className="mx-auto min-w-[900px] max-w-[1000px] mt-4 px-8 py-6">
-      <p className="font-['Roboto_Mono'] text-center text-base leading-loose tracking-wide whitespace-pre-wrap">
-        {letters.map((letter, i) => (
-          <span
-            key={i}
-            className={
-              letter.correct
-                ? "text-slate-400 dark:text-slate-500"
-                : "bg-red-500/20 text-red-400 rounded-sm"
-            }
-          >
-            {letter.key}
-          </span>
-        ))}
-        <span className="bg-amber-400 text-slate-900 font-bold rounded-sm px-px">
-          {currentText[letters.length]}
-        </span>
-        <span className="text-slate-600 dark:text-slate-400">
-          {currentText.substring(letters.length + 1)}
-        </span>
-      </p>
-    </div>
+  // An absolutely positioned stroke doesn't alter character spacing or wrapping.
+  const ghostCaret = (position: number) => (
+    <span
+      aria-hidden="true"
+      data-testid="pvp-ghost-caret"
+      data-position={position}
+      className="pointer-events-none absolute -left-px top-[10%] h-[80%] w-0 border-l-2 border-dashed border-violet-600/85 dark:border-violet-300/90"
+    />
   );
+
+  // Render the text display for non-code (word practice) mode.
+  const renderTextDisplay = () => {
+    const cursor = letters.length;
+    const tail = currentText.substring(cursor + 1);
+    const tailGhost = ghostPosition !== null && ghostPosition > cursor && ghostPosition < currentText.length
+      ? ghostPosition - cursor - 1
+      : null;
+    return (
+      <div className="mx-auto min-w-[900px] max-w-[1000px] mt-4 px-8 py-6">
+        {ghostAvailable && (
+          <div className="mb-2 flex justify-center">
+            <button
+              type="button"
+              data-testid="pvp-ghost-toggle"
+              aria-pressed={showGhost}
+              onMouseDown={event => event.preventDefault()}
+              onClick={() => setShowGhost(value => !value)}
+              className="rounded-full border border-violet-500/40 px-3 py-0.5 text-xs text-violet-700 dark:text-violet-300"
+            >
+              Opponent ghost: {showGhost ? "On" : "Off"}
+            </button>
+          </div>
+        )}
+        <p className="font-['Roboto_Mono'] text-center text-base leading-loose tracking-wide whitespace-pre-wrap">
+          {letters.map((letter, i) => (
+            <span
+              key={i}
+              className={clsx(
+                ghostPosition === i && "relative",
+                letter.correct
+                  ? "text-slate-400 dark:text-slate-500"
+                  : "bg-red-500/20 text-red-400 rounded-sm",
+              )}
+            >
+              {ghostPosition === i && ghostCaret(i)}
+              {letter.key}
+            </span>
+          ))}
+          <span className={clsx(
+            "bg-amber-400 text-slate-900 font-bold rounded-sm px-px",
+            ghostPosition === cursor && "relative",
+          )}>
+            {ghostPosition === cursor && ghostCaret(cursor)}
+            {currentText[cursor]}
+          </span>
+          <span className="text-slate-600 dark:text-slate-400">
+            {tailGhost === null ? tail : <>
+              {tail.slice(0, tailGhost)}
+              <span className="relative">
+                {ghostCaret(ghostPosition!)}
+                {tail[tailGhost]}
+              </span>
+              {tail.slice(tailGhost + 1)}
+            </>}
+          </span>
+          {ghostPosition === currentText.length && ghostPosition > cursor && (
+            <span className="relative inline-block h-[1em] w-0 align-middle">{ghostCaret(ghostPosition)}</span>
+          )}
+        </p>
+      </div>
+    );
+  };
 
   const horizontalStats = (
     <div className="flex justify-center pt-6 font-mono">
