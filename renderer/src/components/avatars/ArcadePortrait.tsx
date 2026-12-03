@@ -3,12 +3,6 @@
 import { useState, type ReactNode } from "react";
 import { useSettings } from "@/lib/settings_hook";
 
-const portraits = new Set(["ghost", "nerd", "goldbot"]);
-
-export function hasArcadePortrait(face: string) {
-  return portraits.has(face);
-}
-
 export function ArcadePortrait({
   face,
   name,
