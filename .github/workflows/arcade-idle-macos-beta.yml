@@ -1,0 +1,85 @@
+name: Arcade Club macOS test build
+
+on:
+  push:
+    branches: [alfred/arcade-idle-macos-beta]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          version: latest
+          run_install: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: latest
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - name: Prepare signing and registry
+        shell: bash
+        env:
+          FONTAWESOME_NPM_AUTH_TOKEN: ${{ secrets.FONTAWESOME_NPM_AUTH_TOKEN }}
+          API_KEY_BASE64: ${{ secrets.api_key }}
+          API_KEY_ID: ${{ secrets.api_key_id }}
+        run: |
+          set -euo pipefail
+          pnpm config set "//npm.fontawesome.com/:_authToken" "$FONTAWESOME_NPM_AUTH_TOKEN"
+          test -n "$API_KEY_ID" && test -n "$API_KEY_BASE64"
+          umask 077
+          mkdir -p "$RUNNER_TEMP/touch-typer-signing"
+          key="$RUNNER_TEMP/touch-typer-signing/AuthKey_$API_KEY_ID.p8"
+          printf '%s' "$API_KEY_BASE64" | base64 --decode --output "$key"
+          echo "APPLE_API_KEY=$key" >> "$GITHUB_ENV"
+          sudo xcode-select -s /Applications/Xcode_26.2.app
+          xcodebuild -runFirstLaunch
+      - name: Build and test
+        shell: bash
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.supabase_url }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.supabase_anon_key }}
+          NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: ${{ secrets.stripe_publishable_key }}
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
+          NEXT_PUBLIC_ACCOUNT_LINK: https://touch-typer.kochie.io/account
+          NEXT_PUBLIC_WEBSITE_URL: https://touch-typer.kochie.io
+        run: |
+          set -euo pipefail
+          pnpm install --frozen-lockfile
+          pnpm test:unit
+          node -e 'const fs=require("fs"), p=require("./package.json"); p.version=p.version.replace(/-.*$/,"")+"-beta."+process.env.GITHUB_RUN_ID; fs.writeFileSync("package.json",JSON.stringify(p,null,2)+"\n");'
+          pnpm run build
+      - name: Package signed test installer without publishing
+        shell: bash
+        env:
+          MAC_LINK: ${{ secrets.mac_certs }}
+          MAC_KEY_PASSWORD: ${{ secrets.mac_certs_password }}
+          APPLE_API_KEY_ID: ${{ secrets.api_key_id }}
+          APPLE_API_ISSUER: ${{ secrets.api_key_issuer_id }}
+          CHANNEL: beta
+          BUNDLE_VERSION: ${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          test -n "$MAC_LINK" && test -n "$APPLE_API_ISSUER"
+          pnpm exec electron-builder --config electron-builder.ts --mac default --universal --publish never
+          codesign --verify --deep --strict "dist/mac-universal/Touch Typer.app"
+          xcrun stapler validate "dist/mac-universal/Touch Typer.app"
+          installer="$(find dist -maxdepth 1 -name '*.dmg' -print -quit)"
+          test -n "$installer"
+          hdiutil verify "$installer"
+          cp "$installer" dist/Touch-Typer-Arcade-Club-macOS-Beta.dmg
+      - name: Upload installer to this workflow run only
+        uses: actions/upload-artifact@v4
+        with:
+          name: Touch-Typer-Arcade-Club-macOS-Beta
+          path: dist/Touch-Typer-Arcade-Club-macOS-Beta.dmg
+          if-no-files-found: error
+          retention-days: 7
