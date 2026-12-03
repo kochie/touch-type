@@ -468,6 +468,20 @@ export type Database = {
         }
         Relationships: []
       }
+      pvp_round_ghosts: {
+        Row: { player_id: string; points: Json; round_id: string }
+        Insert: { player_id: string; points: Json; round_id: string }
+        Update: { player_id?: string; points?: Json; round_id?: string }
+        Relationships: [
+          {
+            foreignKeyName: "pvp_round_ghosts_round_id_fkey"
+            columns: ["round_id"]
+            isOneToOne: false
+            referencedRelation: "pvp_games"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       results: {
         Row: {
           capital: boolean | null

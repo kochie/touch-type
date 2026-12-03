@@ -11,6 +11,7 @@ import {
 } from "react";
 import { useSupabase } from "./supabase-provider";
 import { metrics } from "./metrics";
+import type { GhostPoint } from "./pvp-ghost";
 import type { Json, Tables } from "@/types/supabase";
 import { toast } from "sonner";
 
@@ -69,6 +70,7 @@ export interface PvPRaceResult {
   incorrect: number;
   time: string;
   key_presses?: unknown;
+  ghost_points?: GhostPoint[] | null;
 }
 
 /** Active-race state — match + the specific round currently being raced. */
@@ -483,6 +485,21 @@ export function PvPProvider({ children }: { children: ReactNode }) {
           _key_presses: (result.key_presses ?? null) as unknown as Json,
         });
         if (rpcError) throw rpcError;
+
+        // Replay storage is optional. A missing migration or failed upload
+        // must not undo a successful result or block the race flow.
+        if (result.ghost_points?.length) {
+          try {
+            await supabase.from("pvp_round_ghosts").insert({
+              round_id: round.id,
+              player_id: user.id,
+              points: result.ghost_points,
+            }).abortSignal(AbortSignal.timeout(2000));
+          } catch {
+            // Result was already committed by the existing RPC.
+          }
+        }
+
         metrics.count("pvp.round_submitted", 1, {
           round: String(round.round_number),
           best_of: String(match.best_of),

@@ -305,7 +305,7 @@ function ChallengePageInner() {
         )}
         <p className="text-gray-600 dark:text-gray-400 mt-2">
           {hasUnracedRound
-            ? "Pick your moment — you can race now or come back later. The other side won't see your score until they finish theirs."
+            ? "Pick your moment — you can race now or come back later. A ghost may show their pace, but scores stay hidden until both players finish."
             : "We'll show you the result once they finish their race."}
         </p>
       </div>
