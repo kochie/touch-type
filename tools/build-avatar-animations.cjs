@@ -119,7 +119,7 @@ async function build(face) {
     ).toString("base64");
     for (const state of Object.keys(timings)) {
       // Protect the approved full-frame masters from the rigged exporter.
-      if (state === "idle" && (face === "cat" || face === "ghost")) continue;
+      if (state === "idle") continue;
       const frames = [];
       for (let i = 0; i < 8; i++)
         frames.push(

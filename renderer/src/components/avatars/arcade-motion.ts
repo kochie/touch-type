@@ -65,8 +65,8 @@ export const ARCADE_MOTIONS = Object.fromEntries(
 /** Authored idles have their own pacing. Other states retain the shared clock. */
 export function getArcadeMotion(face: string, activity: ArcadeActivity) {
   const standard = ARCADE_MOTIONS[activity];
-  if (activity !== "idle" || (face !== "cat" && face !== "ghost")) return standard;
-  const authored = authoredIdles[face];
+  if (activity !== "idle" || !(face in authoredIdles)) return standard;
+  const authored = authoredIdles[face as keyof typeof authoredIdles];
   return {
     ...standard,
     labels: authored.labels,

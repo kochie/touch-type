@@ -59,3 +59,13 @@ layers. The other animation states are unchanged.
 Rebuild these idles with `python3 tools/build-authored-idles.py` (Pillow).
 Their per-character timing is in `arcade-authored-idles.json` and does not affect
 the other idles. The rigged exporter skips these two idles.
+
+### Complete-frame roster idles
+
+`python3 tools/build-roster-idles.py` (Pillow) bakes the remaining 18 characters.
+Bareheaded variants reuse the individually designed full-pose idle drawings,
+re-registered to one fixed camera and bookended with the exact current still.
+Hatted variants keep their exact outfit silhouette and animate a
+character-specific glint, screen, or flame accent; floating types also move as
+one complete image. The separate Cat/Ghost generator remains authoritative.
+Typing, victory and defeat keep their existing animations.

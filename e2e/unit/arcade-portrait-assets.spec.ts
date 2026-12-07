@@ -252,3 +252,34 @@ test("every Ghost hat hovers as one unchanged sprite", async () => {
     }
   }
 });
+
+test("each idle starts from its shipped hat portrait and keeps a complete silhouette", async () => {
+  const floats = new Set(["blaze", "ice", "sun", "torch"]);
+  for (const face of ARCADE_ROSTER) {
+    if (face === "cat" || face === "ghost") continue;
+    for (const hat of ["none", ...ARCADE_HATS]) {
+      const dir = join(art, "hats", face);
+      const staticPortrait = await sharp(join(dir, `${hat}.png`)).ensureAlpha().raw().toBuffer();
+      const sheet = await sharp(join(dir, `${hat}-idle.png`)).ensureAlpha().raw().toBuffer();
+      let changed = false;
+      for (let f = 0; f < 8; f++) {
+        const dy = hat !== "none" && floats.has(face) ? [0,-1,-2,-3,-3,-2,-1,0][f] : 0;
+        for (let y = 0; y < 128; y++) for (let x = 0; x < 128; x++) {
+          const src = ((y - dy) * 128 + x) * 4;
+          const dst = (y * 1024 + f * 128 + x) * 4;
+          const before = staticPortrait[src + 3] ?? 0;
+          const after = sheet[dst + 3];
+          if ((hat !== "none" || f === 0 || f === 7) && before !== after) {
+            throw new Error(`${face}/${hat} changed silhouette at frame ${f}, ${x},${y}`);
+          }
+          if (before !== after || (before && (staticPortrait[src] !== sheet[dst] ||
+              staticPortrait[src + 1] !== sheet[dst + 1] || staticPortrait[src + 2] !== sheet[dst + 2]))) {
+            if (f === 0 || f === 7) throw new Error(`${face}/${hat} leaves its neutral portrait at rest`);
+            changed = true;
+          }
+        }
+      }
+      expect(changed, `${face}/${hat} has an authored pose`).toBe(true);
+    }
+  }
+});
