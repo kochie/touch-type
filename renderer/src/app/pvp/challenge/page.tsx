@@ -7,6 +7,8 @@ import { type PvPMatch, usePvP } from "@/lib/pvp-provider";
 import { useSupabase } from "@/lib/supabase-provider";
 import { timeLeft } from "@/lib/pvp-expiry";
 import { useNow } from "@/lib/use-now";
+import { useCompanion } from "@/lib/companion/companion-provider";
+import { coachMatch, summariseMatch } from "@/lib/companion/coach";
 import { faClock } from "@fortawesome/pro-regular-svg-icons";
 import { AvatarComposite } from "@/components/avatars/AvatarComposite";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -28,6 +30,7 @@ function ChallengePageInner() {
   const router = useRouter();
   const { user, supabase, isLoading: isUserLoading } = useSupabase();
   const { fetchById, cancelMatch, forfeitMatch, startRace } = usePvP();
+  const { say } = useCompanion();
 
   const id = searchParams.get("id");
   const [match, setMatch] = useState<PvPMatch | null>(null);
@@ -72,6 +75,14 @@ function ChallengePageInner() {
       cancelled = true;
     };
   }, [id, fetchById]);
+
+  // The companion comments once per match per session, so reopening a finished
+  // match from History stays quiet.
+  useEffect(() => {
+    if (!match || match.status !== "completed" || !user) return;
+    const summary = summariseMatch(match, user.id);
+    if (summary) say(coachMatch(summary), { onceKey: match.id });
+  }, [match, user, say]);
 
   const handleCopyLink = async () => {
     if (!match) return;

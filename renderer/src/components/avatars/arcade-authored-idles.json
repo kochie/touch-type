@@ -1,0 +1,442 @@
+{
+  "cat": {
+    "durations": [
+      950,
+      950,
+      65,
+      95,
+      65,
+      350,
+      350,
+      350
+    ],
+    "labels": [
+      "open",
+      "open",
+      "closing",
+      "closed",
+      "opening",
+      "open",
+      "open",
+      "open"
+    ]
+  },
+  "ghost": {
+    "durations": [
+      205,
+      150,
+      125,
+      155,
+      215,
+      155,
+      125,
+      150
+    ],
+    "labels": [
+      "rest",
+      "lift 1",
+      "lift 2",
+      "lift 3",
+      "top",
+      "lower 3",
+      "lower 2",
+      "lower 1"
+    ]
+  },
+  "alien": {
+    "durations": [
+      1000,
+      145,
+      145,
+      190,
+      190,
+      145,
+      175,
+      900
+    ],
+    "labels": [
+      "rest",
+      "anticipate",
+      "start",
+      "accent",
+      "hold",
+      "recover",
+      "settle",
+      "rest"
+    ]
+  },
+  "blaze": {
+    "durations": [
+      1000,
+      145,
+      145,
+      190,
+      190,
+      145,
+      175,
+      900
+    ],
+    "labels": [
+      "rest",
+      "anticipate",
+      "start",
+      "accent",
+      "hold",
+      "recover",
+      "settle",
+      "rest"
+    ]
+  },
+  "chill": {
+    "durations": [
+      1000,
+      145,
+      145,
+      190,
+      190,
+      145,
+      175,
+      900
+    ],
+    "labels": [
+      "rest",
+      "anticipate",
+      "start",
+      "accent",
+      "hold",
+      "recover",
+      "settle",
+      "rest"
+    ]
+  },
+  "classic": {
+    "durations": [
+      1000,
+      145,
+      145,
+      190,
+      190,
+      145,
+      175,
+      900
+    ],
+    "labels": [
+      "rest",
+      "anticipate",
+      "start",
+      "accent",
+      "hold",
+      "recover",
+      "settle",
+      "rest"
+    ]
+  },
+  "cool": {
+    "durations": [
+      1000,
+      145,
+      145,
+      190,
+      190,
+      145,
+      175,
+      900
+    ],
+    "labels": [
+      "rest",
+      "anticipate",
+      "start",
+      "accent",
+      "hold",
+      "recover",
+      "settle",
+      "rest"
+    ]
+  },
+  "dog": {
+    "durations": [
+      1000,
+      145,
+      145,
+      190,
+      190,
+      145,
+      175,
+      900
+    ],
+    "labels": [
+      "rest",
+      "anticipate",
+      "start",
+      "accent",
+      "hold",
+      "recover",
+      "settle",
+      "rest"
+    ]
+  },
+  "ember": {
+    "durations": [
+      1000,
+      145,
+      145,
+      190,
+      190,
+      145,
+      175,
+      900
+    ],
+    "labels": [
+      "rest",
+      "anticipate",
+      "start",
+      "accent",
+      "hold",
+      "recover",
+      "settle",
+      "rest"
+    ]
+  },
+  "fierce": {
+    "durations": [
+      1000,
+      145,
+      145,
+      190,
+      190,
+      145,
+      175,
+      900
+    ],
+    "labels": [
+      "rest",
+      "anticipate",
+      "start",
+      "accent",
+      "hold",
+      "recover",
+      "settle",
+      "rest"
+    ]
+  },
+  "goldbot": {
+    "durations": [
+      1000,
+      145,
+      145,
+      190,
+      190,
+      145,
+      175,
+      900
+    ],
+    "labels": [
+      "rest",
+      "anticipate",
+      "start",
+      "accent",
+      "hold",
+      "recover",
+      "settle",
+      "rest"
+    ]
+  },
+  "ice": {
+    "durations": [
+      1000,
+      145,
+      145,
+      190,
+      190,
+      145,
+      175,
+      900
+    ],
+    "labels": [
+      "rest",
+      "anticipate",
+      "start",
+      "accent",
+      "hold",
+      "recover",
+      "settle",
+      "rest"
+    ]
+  },
+  "inferno": {
+    "durations": [
+      1000,
+      145,
+      145,
+      190,
+      190,
+      145,
+      175,
+      900
+    ],
+    "labels": [
+      "rest",
+      "anticipate",
+      "start",
+      "accent",
+      "hold",
+      "recover",
+      "settle",
+      "rest"
+    ]
+  },
+  "nerd": {
+    "durations": [
+      1000,
+      145,
+      145,
+      190,
+      190,
+      145,
+      175,
+      900
+    ],
+    "labels": [
+      "rest",
+      "anticipate",
+      "start",
+      "accent",
+      "hold",
+      "recover",
+      "settle",
+      "rest"
+    ]
+  },
+  "phoenix": {
+    "durations": [
+      1000,
+      145,
+      145,
+      190,
+      190,
+      145,
+      175,
+      900
+    ],
+    "labels": [
+      "rest",
+      "anticipate",
+      "start",
+      "accent",
+      "hold",
+      "recover",
+      "settle",
+      "rest"
+    ]
+  },
+  "robot": {
+    "durations": [
+      1000,
+      145,
+      145,
+      190,
+      190,
+      145,
+      175,
+      900
+    ],
+    "labels": [
+      "rest",
+      "anticipate",
+      "start",
+      "accent",
+      "hold",
+      "recover",
+      "settle",
+      "rest"
+    ]
+  },
+  "snow": {
+    "durations": [
+      1000,
+      145,
+      145,
+      190,
+      190,
+      145,
+      175,
+      900
+    ],
+    "labels": [
+      "rest",
+      "anticipate",
+      "start",
+      "accent",
+      "hold",
+      "recover",
+      "settle",
+      "rest"
+    ]
+  },
+  "sun": {
+    "durations": [
+      1000,
+      145,
+      145,
+      190,
+      190,
+      145,
+      175,
+      900
+    ],
+    "labels": [
+      "rest",
+      "anticipate",
+      "start",
+      "accent",
+      "hold",
+      "recover",
+      "settle",
+      "rest"
+    ]
+  },
+  "torch": {
+    "durations": [
+      1000,
+      145,
+      145,
+      190,
+      190,
+      145,
+      175,
+      900
+    ],
+    "labels": [
+      "rest",
+      "anticipate",
+      "start",
+      "accent",
+      "hold",
+      "recover",
+      "settle",
+      "rest"
+    ]
+  },
+  "zombie": {
+    "durations": [
+      1000,
+      145,
+      145,
+      190,
+      190,
+      145,
+      175,
+      900
+    ],
+    "labels": [
+      "rest",
+      "anticipate",
+      "start",
+      "accent",
+      "hold",
+      "recover",
+      "settle",
+      "rest"
+    ]
+  }
+}

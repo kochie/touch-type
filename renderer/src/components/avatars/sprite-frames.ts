@@ -329,7 +329,7 @@ export const FACE_ANIMATIONS: Record<string, SpriteAnimation> = {
 };
 
 /** Frame to show `elapsed` ms into the timeline (wraps). */
-export function frameAt(anim: SpriteAnimation, elapsed: number): number {
+export function frameAt(anim: Pick<SpriteAnimation, "timeline" | "total">, elapsed: number): number {
   let t = elapsed % anim.total;
   for (const [frame, ms] of anim.timeline) {
     if (t < ms) return frame;

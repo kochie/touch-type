@@ -17,6 +17,7 @@ import {
   type HatDef,
 } from "@/lib/avatars";
 import { AvatarComposite } from "./AvatarComposite";
+import { HatIcon } from "./HatIcon";
 import { HoverTip } from "./HoverTip";
 import { clearNewUnlock, getNewUnlocks, unlockId } from "@/lib/avatar-unlocks";
 import { useSupabaseClient } from "@/lib/supabase-provider";
@@ -145,12 +146,7 @@ export function AvatarPicker({
             : "border-slate-800 bg-slate-900 opacity-50 hover:opacity-80",
         ].join(" ")}
       >
-        <AvatarComposite
-          face={shownFace}
-          hat={hat.slug === "none" ? null : hat.slug}
-          size={36}
-          motion="hover"
-        />
+        <HatIcon hat={hat} />
         {newBadge(unlockId("hat", hat.slug))}
         {!unlocked && (
           <span className="absolute bottom-0.5 right-0.5">
@@ -191,7 +187,7 @@ export function AvatarPicker({
       <div className="flex gap-6">
         {/* Preview */}
         <div className="flex h-fit w-48 shrink-0 flex-col items-center gap-2 rounded-xl bg-slate-900 p-4">
-          <AvatarComposite face={shownFace} hat={shownHat} size={112} />
+          <AvatarComposite face={shownFace} hat={shownHat} size={112} arcadeIdle />
           <p
             className={`text-center text-[10px] font-semibold uppercase tracking-widest ${
               previewLocked ? "text-amber-400" : "text-slate-500"

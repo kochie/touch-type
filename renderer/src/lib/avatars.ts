@@ -2,6 +2,8 @@
 import type { FC } from "react";
 
 import {
+  IceFace,
+  SnowFace,
   AlienFace,
   BeanieHat,
   CapHat,
@@ -103,6 +105,8 @@ export const FACES: readonly FaceDef[] = [
   { slug: "inferno", description: "Cracked with lava and wreathed in fire.", name: "Inferno", Component: InfernoFace, unlockCondition: { type: "streak", days: 90 } },
   { slug: "phoenix", description: "Rises again every day, with wings and a fiery crest.", name: "Phoenix", Component: PhoenixFace, unlockCondition: { type: "streak", days: 180 } },
   { slug: "sun", description: "A full year of typing, shining down on every keyboard.", name: "Sun", Component: SunFace, unlockCondition: { type: "streak", days: 365 } },
+  { slug: "ice", name: "Ice", description: "A crystal-armoured typist with ice-cold focus.", Component: IceFace },
+  { slug: "snow", name: "Snow", description: "A snowy arcade companion wrapped up for the next typing session.", Component: SnowFace },
 ];
 
 export const HATS: readonly HatDef[] = [

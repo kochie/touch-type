@@ -24,6 +24,8 @@ import { ProfileTimezoneProvider } from "@/lib/profile-timezone";
 import { IapBridge } from "@/lib/iap-bridge";
 import { PushBridge } from "@/lib/push-bridge";
 import { UnlockCelebration } from "@/components/avatars/UnlockCelebration";
+import Companion from "@/components/companion/Companion";
+import { CompanionProvider } from "@/lib/companion/companion-provider";
 
 export default function Providers({ children }) {
   return (
@@ -40,12 +42,15 @@ export default function Providers({ children }) {
                   <WordProvider>
                     <CodeProvider>
                       <ModalProvider>
-                        <Toaster richColors position="top-center" />
-                        <UnlockCelebration />
-                        <ModalSetup />
-                        <div className="flex-1 min-h-0 overflow-y-auto">
-                          {children}
-                        </div>
+                        <CompanionProvider>
+                          <Toaster richColors position="top-center" />
+                          <UnlockCelebration />
+                          <Companion />
+                          <ModalSetup />
+                          <div className="flex-1 min-h-0 overflow-y-auto">
+                            {children}
+                          </div>
+                        </CompanionProvider>
                       </ModalProvider>
                     </CodeProvider>
                   </WordProvider>

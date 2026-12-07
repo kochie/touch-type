@@ -434,6 +434,15 @@ function PracticeSettingsPanel() {
           label="Capital Letters"
           description="Include capital letters in the words to type."
         />
+        <SettingsSwitch
+          enabled={settings.companion}
+          setEnabled={(enabled) => {
+            if (!enabled) metrics.count("companion.disabled");
+            dispatchSettings({ type: "SET_COMPANION", companion: enabled });
+          }}
+          label="Avatar companion"
+          description="Shows your avatar while you type and gives you tips between runs. Saved on this device only."
+        />
       </form>
 
       <CodeSettings />
