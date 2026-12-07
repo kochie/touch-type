@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type ReactNode } from "react";
-import { ARCADE_MOTIONS, type ArcadeActivity } from "./arcade-motion";
+import { getArcadeMotion, type ArcadeActivity } from "./arcade-motion";
 import { useHostHover, useOneShot, useSpriteFrame } from "./sprite-ticker";
 import type { AvatarMotion } from "./AvatarComposite";
 
@@ -27,7 +27,7 @@ export function ArcadeAnimation({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [failed, setFailed] = useState(false);
-  const timing = ARCADE_MOTIONS[activity];
+  const timing = getArcadeMotion(face, activity);
   const oneShot = activity === "victory" || activity === "defeat";
   const hovered = useHostHover(ref, motion === "hover");
   const shot = useOneShot(timing, oneShot && pinned === undefined, onEnd);

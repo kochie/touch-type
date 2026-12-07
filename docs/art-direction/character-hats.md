@@ -47,3 +47,15 @@ The sheets cover the 400 hat combinations and 20 bare-headed variants. All use t
 3. Rebuild both hat and bare-headed animation sheets with `node tools/build-avatar-animations.cjs CHARACTER`.
 
 Registration can run without arguments to process every character. Tests compare the actual bare/hatted lower-body pixels and the neutral animation silhouettes, so crop or animation-scale drift is caught automatically.
+
+### Authored Cat and Ghost idles
+
+Cat's bare-head blink uses the approved registered eyelid poses in
+`full-frame-idles/cat-blink-master.png`. Hatted Cats hold their complete still
+portraits for idle until their distinct faces get individually drawn closed eyes.
+Ghost's body, jacket, and hat translate as one complete frame, with no sliced
+layers. The other animation states are unchanged.
+
+Rebuild these idles with `python3 tools/build-authored-idles.py` (Pillow).
+Their per-character timing is in `arcade-authored-idles.json` and does not affect
+the other idles. The rigged exporter skips these two idles.

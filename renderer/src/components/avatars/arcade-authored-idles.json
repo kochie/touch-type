@@ -1,0 +1,10 @@
+{
+  "cat": {
+    "durations": [950, 950, 65, 95, 65, 350, 350, 350],
+    "labels": ["open", "open", "closing", "closed", "opening", "open", "open", "open"]
+  },
+  "ghost": {
+    "durations": [205, 150, 125, 155, 215, 155, 125, 150],
+    "labels": ["rest", "lift 1", "lift 2", "lift 3", "top", "lower 3", "lower 2", "lower 1"]
+  }
+}

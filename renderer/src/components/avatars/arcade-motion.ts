@@ -1,4 +1,5 @@
 import durations from "./arcade-timings.json";
+import authoredIdles from "./arcade-authored-idles.json";
 
 export type ArcadeActivity = keyof typeof durations;
 export const ARCADE_ACTIVITIES = Object.keys(durations) as ArcadeActivity[];
@@ -60,3 +61,16 @@ export const ARCADE_MOTIONS = Object.fromEntries(
     total: number;
   }
 >;
+
+/** Authored idles have their own pacing. Other states retain the shared clock. */
+export function getArcadeMotion(face: string, activity: ArcadeActivity) {
+  const standard = ARCADE_MOTIONS[activity];
+  if (activity !== "idle" || (face !== "cat" && face !== "ghost")) return standard;
+  const authored = authoredIdles[face];
+  return {
+    ...standard,
+    labels: authored.labels,
+    timeline: authored.durations.map((ms, frame): [number, number] => [frame, ms]),
+    total: authored.durations.reduce((sum, ms) => sum + ms, 0),
+  };
+}

@@ -118,6 +118,8 @@ async function build(face) {
       await fs.readFile(path.join(art, face, hat + ".png"))
     ).toString("base64");
     for (const state of Object.keys(timings)) {
+      // Protect the approved full-frame masters from the rigged exporter.
+      if (state === "idle" && (face === "cat" || face === "ghost")) continue;
       const frames = [];
       for (let i = 0; i < 8; i++)
         frames.push(

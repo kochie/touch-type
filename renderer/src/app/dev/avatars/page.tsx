@@ -8,7 +8,7 @@ import { AvatarComposite } from "@/components/avatars/AvatarComposite";
 import { Confetti } from "@/components/avatars/UnlockCelebration";
 import { FACE_ANIMATIONS, frameAt } from "@/components/avatars/sprite-frames";
 import { VICTORY_ANIMATIONS } from "@/components/avatars/sprite-victory";
-import { ARCADE_ACTIVITIES, ARCADE_MOTIONS, type ArcadeActivity } from "@/components/avatars/arcade-motion";
+import { ARCADE_ACTIVITIES, getArcadeMotion, type ArcadeActivity } from "@/components/avatars/arcade-motion";
 import { hasArcadePortrait } from "@/components/avatars/arcade-roster";
 import { FACES, HATS } from "@/lib/avatars";
 
@@ -28,7 +28,7 @@ export default function AvatarDebugPage() {
   const last = useRef<number | null>(null);
 
   const anim = hasArcadePortrait(face)
-    ? ARCADE_MOTIONS[mode]
+    ? getArcadeMotion(face, mode)
     : mode === "victory" ? VICTORY_ANIMATIONS[face] : FACE_ANIMATIONS[face];
 
   useEffect(() => {

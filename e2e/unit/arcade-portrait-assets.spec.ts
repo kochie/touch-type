@@ -10,7 +10,7 @@ import {
 
 import {
   ARCADE_ACTIVITIES,
-  ARCADE_MOTIONS,
+  getArcadeMotion,
 } from "../../renderer/src/components/avatars/arcade-motion";
 import {
   ARCADE_HATS,
@@ -130,12 +130,19 @@ test("all hat and bare-headed combinations have four registered animation sheets
             { animated: true },
           ).metadata();
           // WebP merges identical adjacent poses while retaining the full timing.
+          if (face === "cat" && state === "idle") {
+            expect(webp.pages ?? 1).toBe(1);
+            expect(webp.height).toBe(128);
+            expect(webp.hasAlpha).toBe(true);
+            count++;
+            continue;
+          }
           expect(webp.pages).toBeGreaterThan(1);
           expect(webp.pages).toBeLessThanOrEqual(8);
           expect(webp.pageHeight).toBe(128);
 
           expect(webp.delay.reduce((sum, ms) => sum + ms, 0)).toBe(
-            ARCADE_MOTIONS[state].total,
+            getArcadeMotion(face, state).total,
           );
           expect(webp.hasAlpha).toBe(true);
         }
@@ -190,6 +197,58 @@ test("idle sheets retain the same body scale and baseline as bare portraits", as
         differences,
         `${face}/${hat} feet stay registered in animation`,
       ).toBeLessThanOrEqual(2);
+    }
+  }
+});
+
+
+test("authored Cat blink changes only the eyes, and hatted Cat idles stay intact", async () => {
+  const cell = (hat: string, frame: number) =>
+    sharp(join(art, "hats", "cat", `${hat}-idle.png`))
+      .extract({ left: frame * 128, top: 0, width: 128, height: 128 })
+      .ensureAlpha().raw().toBuffer();
+  const base = await cell("none", 0);
+  const closed = await cell("none", 3);
+  expect(closed.equals(base)).toBe(false);
+  for (let i = 0; i < 128 * 128; i++) {
+    const x = i % 128, y = Math.floor(i / 128);
+    const eye = y >= 54 && y < 66 && ((x >= 42 && x < 56) || (x >= 65 && x < 79));
+    if (!eye) {
+      const start = i * 4;
+      if (!closed.subarray(start, start + 4).equals(base.subarray(start, start + 4))) {
+        throw new Error(`Cat moved a non-eye pixel at ${x},${y}`);
+      }
+    }
+    if (closed[i * 4 + 3] !== base[i * 4 + 3]) {
+      throw new Error(`Cat silhouette changed at ${x},${y}`);
+    }
+  }
+  for (const hat of ARCADE_HATS) {
+    const rest = await cell(hat, 0);
+    for (let frame = 1; frame < 8; frame++) {
+      expect((await cell(hat, frame)).equals(rest), hat).toBe(true);
+    }
+  }
+});
+
+test("every Ghost hat hovers as one unchanged sprite", async () => {
+  const offsets = [0, -1, -2, -3, -4, -3, -2, -1];
+  for (const hat of ["none", ...ARCADE_HATS]) {
+    const still = await sharp(join(art, "hats", "ghost", `${hat}.png`))
+      .ensureAlpha().raw().toBuffer();
+    for (const [index, dy] of offsets.entries()) {
+      const frame = await sharp(join(art, "hats", "ghost", `${hat}-idle.png`))
+        .extract({left: index * 128, top: 0, width: 128, height: 128})
+        .ensureAlpha().raw().toBuffer();
+      for (let y = 0; y < 128; y++) for (let x = 0; x < 128; x++) {
+        const before = (y - dy) * 128 * 4 + x * 4;
+        const after = (y * 128 + x) * 4;
+        const alpha = still[before + 3] ?? 0;
+        if (frame[after + 3] !== alpha) throw new Error(`${hat} shifted alpha at ${index}:${x},${y}`);
+        if (alpha && !frame.subarray(after, after + 4).equals(still.subarray(before, before + 4))) {
+          throw new Error(`${hat} changed a visible pixel at ${index}:${x},${y}`);
+        }
+      }
     }
   }
 });
