@@ -1,0 +1,3187 @@
+{
+  "classic": {
+    "rig": {
+      "neck": 77,
+      "hip": 103,
+      "armL": 51.434042553191496,
+      "armR": 77.97446808510638,
+      "eyeY": 64,
+      "eyes": [
+        55.365957446808515,
+        73.0595744680851
+      ],
+      "skin": "#f5ba7b"
+    },
+    "viewScale": 0.8510638297872346,
+    "baseline": 120,
+    "bodyJoin": 77,
+    "bodyStableFrom": 87,
+    "fits": {
+      "beanie": {
+        "scale": 1.1549999999999987,
+        "dx": 0.25,
+        "score": 572.2325490195916,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cap": {
+        "scale": 1.184999999999999,
+        "dx": 2.25,
+        "score": 548.5031372548885,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "headband": {
+        "scale": 1.1599999999999986,
+        "dx": 0.25,
+        "score": 560.7768627450843,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cowboy": {
+        "scale": 1.139999999999999,
+        "dx": 1,
+        "score": 584.47725490195,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "laurels": {
+        "scale": 1.1349999999999991,
+        "dx": 1,
+        "score": 521.5188235293988,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "crown": {
+        "scale": 1.1599999999999986,
+        "dx": -0.25,
+        "score": 549.983529411746,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "ninja": {
+        "scale": 1.1749999999999992,
+        "dx": -1.75,
+        "score": 543.8411764705734,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "keycap": {
+        "scale": 1.1599999999999986,
+        "dx": 0.75,
+        "score": 536.0360784313586,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "goggles": {
+        "scale": 1.1349999999999991,
+        "dx": 1,
+        "score": 525.358431372537,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "scholar": {
+        "scale": 1.1749999999999992,
+        "dx": 1.75,
+        "score": 526.7368627450837,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "beret": {
+        "scale": 1.1649999999999994,
+        "dx": -0.25,
+        "score": 480.7917647058701,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "alpine": {
+        "scale": 1.1649999999999994,
+        "dx": -0.25,
+        "score": 498.75568627450014,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "nordic": {
+        "scale": 1.1349999999999991,
+        "dx": 0.5,
+        "score": 492.85803921567583,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "pith": {
+        "scale": 1.1749999999999992,
+        "dx": -0.5,
+        "score": 498.39568627449717,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "grandmaster": {
+        "scale": 1.1349999999999991,
+        "dx": 2,
+        "score": 495.9411764705786,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "tophat": {
+        "scale": 1.1749999999999992,
+        "dx": -0.5,
+        "score": 531.7670588235163,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "wizard": {
+        "scale": 1.14,
+        "dx": -3.5,
+        "score": 485.8223529411651,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "viking": {
+        "scale": 1.1349999999999991,
+        "dx": 0.5,
+        "score": 501.6047058823397,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "halo": {
+        "scale": 1.1149999999999995,
+        "dx": 1,
+        "score": 506.6717647058696,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "samurai": {
+        "scale": 1.139999999999999,
+        "dx": 0,
+        "score": 531.6607843137137,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      }
+    }
+  },
+  "cat": {
+    "rig": {
+      "neck": 79,
+      "hip": 108,
+      "armL": 50.574770085025165,
+      "armR": 77.65066805483255,
+      "eyeY": 63,
+      "eyes": [
+        53.58320319278154,
+        73.63942391115738
+      ],
+      "skin": "#ef963d"
+    },
+    "viewScale": 0.7773728960610795,
+    "baseline": 120,
+    "bodyJoin": 79,
+    "bodyStableFrom": 89,
+    "fits": {
+      "beanie": {
+        "scale": 1.2899999999999994,
+        "dx": -0.5,
+        "score": 360.46627450979344,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cap": {
+        "scale": 1.2899999999999994,
+        "dx": -0.5,
+        "score": 384.34156862743987,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "headband": {
+        "scale": 1.2899999999999994,
+        "dx": -0.5,
+        "score": 380.9501960784206,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cowboy": {
+        "scale": 1.2899999999999994,
+        "dx": -3.25,
+        "score": 368.10784313724645,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "laurels": {
+        "scale": 1.2749999999999997,
+        "dx": -1.25,
+        "score": 399.43999999998823,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "crown": {
+        "scale": 1.2799999999999996,
+        "dx": 0.25,
+        "score": 367.55450980391277,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "ninja": {
+        "scale": 1.2850000000000004,
+        "dx": 2,
+        "score": 340.9258823529309,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "keycap": {
+        "scale": 1.2899999999999994,
+        "dx": -1.5,
+        "score": 328.73803921567884,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "goggles": {
+        "scale": 1.3,
+        "dx": -1.75,
+        "score": 364.3494117646967,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "scholar": {
+        "scale": 1.3099999999999998,
+        "dx": -1,
+        "score": 372.06627450979516,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "beret": {
+        "scale": 1.264999999999999,
+        "dx": -2.5,
+        "score": 398.26901960783437,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "alpine": {
+        "scale": 1.2699999999999998,
+        "dx": -5,
+        "score": 408.66745098037944,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "nordic": {
+        "scale": 1.2599999999999991,
+        "dx": -2.75,
+        "score": 408.15568627449693,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "pith": {
+        "scale": 1.2899999999999994,
+        "dx": -1.75,
+        "score": 391.42784313724496,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "grandmaster": {
+        "scale": 1.2749999999999997,
+        "dx": -1.5,
+        "score": 370.09411764704953,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "tophat": {
+        "scale": 1.2500000000000002,
+        "dx": -1.75,
+        "score": 418.2290196078294,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "wizard": {
+        "scale": 1.2749999999999997,
+        "dx": -5.5,
+        "score": 383.2623529411662,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "viking": {
+        "scale": 1.2949999999999993,
+        "dx": -4,
+        "score": 354.04901960783786,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "halo": {
+        "scale": 1.2899999999999994,
+        "dx": -0.25,
+        "score": 359.9427450980306,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "samurai": {
+        "scale": 1.2699999999999998,
+        "dx": -4,
+        "score": 388.6521568627368,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      }
+    }
+  },
+  "ice": {
+    "rig": {
+      "neck": 78,
+      "hip": 102,
+      "armL": 45.720655243833555,
+      "armR": 81.85757861043118,
+      "eyeY": 67,
+      "eyes": [
+        55.75868951233289,
+        72.82334776878177
+      ],
+      "skin": "#18295b",
+      "floating": true
+    },
+    "viewScale": 0.8435322914705335,
+    "baseline": 120,
+    "bodyJoin": 78,
+    "bodyStableFrom": 88,
+    "fits": {
+      "beanie": {
+        "scale": 1.1899999999999988,
+        "dx": -0.25,
+        "score": 338.7513725490134,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cap": {
+        "scale": 1.1649999999999994,
+        "dx": -1.25,
+        "score": 334.9584313725418,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "headband": {
+        "scale": 1.1649999999999994,
+        "dx": -1.25,
+        "score": 389.8886274509702,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cowboy": {
+        "scale": 1.1649999999999994,
+        "dx": 2.25,
+        "score": 361.67450980391686,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "laurels": {
+        "scale": 1.1649999999999994,
+        "dx": -1.25,
+        "score": 402.6501960784222,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "crown": {
+        "scale": 1.1599999999999995,
+        "dx": -1.25,
+        "score": 334.2250980392107,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "ninja": {
+        "scale": 1.1649999999999994,
+        "dx": 4.75,
+        "score": 363.6168627450924,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "keycap": {
+        "scale": 1.1649999999999994,
+        "dx": -1.25,
+        "score": 372.35568627450255,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "goggles": {
+        "scale": 1.1599999999999995,
+        "dx": -1.25,
+        "score": 340.9298039215631,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "scholar": {
+        "scale": 1.1599999999999995,
+        "dx": 1,
+        "score": 381.22156862744447,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "beret": {
+        "scale": 1.1649999999999994,
+        "dx": -1.25,
+        "score": 372.0309803921473,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "alpine": {
+        "scale": 1.1299999999999992,
+        "dx": -0.25,
+        "score": 417.2243137254804,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "nordic": {
+        "scale": 1.1599999999999995,
+        "dx": 0,
+        "score": 337.70274509803227,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "pith": {
+        "scale": 1.1449999999999998,
+        "dx": -1.75,
+        "score": 373.8215686274416,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "grandmaster": {
+        "scale": 1.1599999999999995,
+        "dx": -1.5,
+        "score": 402.92235294116915,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "tophat": {
+        "scale": 1.1649999999999994,
+        "dx": -1,
+        "score": 369.0050980392068,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "wizard": {
+        "scale": 1.1749999999999992,
+        "dx": -0.75,
+        "score": 346.4647058823452,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "viking": {
+        "scale": 1.1599999999999995,
+        "dx": 0,
+        "score": 385.35607843136336,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "halo": {
+        "scale": 1.1649999999999994,
+        "dx": -1.25,
+        "score": 368.90705882352137,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "samurai": {
+        "scale": 1.14,
+        "dx": -0.75,
+        "score": 413.5203921568519,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      }
+    }
+  },
+  "cool": {
+    "rig": {
+      "neck": 76,
+      "hip": 103,
+      "armL": 52.38815990234971,
+      "armR": 79.61061946902655
+    },
+    "viewScale": 0.8544400366188591,
+    "baseline": 120,
+    "bodyJoin": 76,
+    "bodyStableFrom": 86,
+    "fits": {
+      "beanie": {
+        "scale": 1.179999999999999,
+        "dx": 1.75,
+        "score": 407.2635294117521,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cap": {
+        "scale": 1.18,
+        "dx": 2.75,
+        "score": 408.4494117646951,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "headband": {
+        "scale": 1.1549999999999996,
+        "dx": 1.75,
+        "score": 381.49137254900603,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cowboy": {
+        "scale": 1.1549999999999996,
+        "dx": 3.25,
+        "score": 407.56549019606757,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "laurels": {
+        "scale": 1.1449999999999998,
+        "dx": 1.75,
+        "score": 399.76392156861516,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "crown": {
+        "scale": 1.1599999999999995,
+        "dx": 1.75,
+        "score": 384.62274509803194,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "ninja": {
+        "scale": 1.1699999999999993,
+        "dx": 6,
+        "score": 385.52352941175155,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "keycap": {
+        "scale": 1.18,
+        "dx": 0.5,
+        "score": 364.12431372548144,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "goggles": {
+        "scale": 1.1499999999999997,
+        "dx": 1.5,
+        "score": 364.7035294117543,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "scholar": {
+        "scale": 1.1549999999999996,
+        "dx": 3.25,
+        "score": 376.0294117646953,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "beret": {
+        "scale": 1.1599999999999995,
+        "dx": 1.25,
+        "score": 393.75058823528167,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "alpine": {
+        "scale": 1.179999999999999,
+        "dx": 5.75,
+        "score": 390.0329411764604,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "nordic": {
+        "scale": 1.1549999999999996,
+        "dx": 1,
+        "score": 388.52901960783083,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "pith": {
+        "scale": 1.179999999999999,
+        "dx": 1,
+        "score": 383.3556862744989,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "grandmaster": {
+        "scale": 1.1599999999999995,
+        "dx": 0.25,
+        "score": 367.4258823529281,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "tophat": {
+        "scale": 1.1549999999999996,
+        "dx": 2.75,
+        "score": 399.63372549018385,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "wizard": {
+        "scale": 1.1549999999999996,
+        "dx": 1,
+        "score": 410.77411764704584,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "viking": {
+        "scale": 1.1449999999999998,
+        "dx": 1.5,
+        "score": 421.2878431372408,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "halo": {
+        "scale": 1.1549999999999996,
+        "dx": 1.5,
+        "score": 396.2423529411633,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "samurai": {
+        "scale": 1.1449999999999998,
+        "dx": 1.75,
+        "score": 420.67372549018137,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      }
+    }
+  },
+  "fierce": {
+    "rig": {
+      "neck": 77,
+      "hip": 103,
+      "armL": 52.11059980334316,
+      "armR": 78.63378564405113,
+      "eyeY": 63,
+      "eyes": [
+        56.039960668633235,
+        73.72208456243854
+      ],
+      "skin": "#efb17a"
+    },
+    "viewScale": 0.8810226155358903,
+    "baseline": 120,
+    "bodyJoin": 77,
+    "bodyStableFrom": 87,
+    "fits": {
+      "beanie": {
+        "scale": 1.1149999999999995,
+        "dx": 1,
+        "score": 349.9529411764641,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cap": {
+        "scale": 1.1349999999999991,
+        "dx": 0,
+        "score": 354.556862745094,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "headband": {
+        "scale": 1.1199999999999994,
+        "dx": 2.25,
+        "score": 361.9239215686218,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cowboy": {
+        "scale": 1.1249999999999993,
+        "dx": 0.5,
+        "score": 379.450196078423,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "laurels": {
+        "scale": 1.1149999999999995,
+        "dx": 1,
+        "score": 353.5976470588176,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "crown": {
+        "scale": 1.1349999999999991,
+        "dx": 1.25,
+        "score": 334.2517647058745,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "ninja": {
+        "scale": 1.1199999999999994,
+        "dx": 7.75,
+        "score": 331.93725490195254,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "keycap": {
+        "scale": 1.1099999999999997,
+        "dx": 1,
+        "score": 362.50431372548144,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "goggles": {
+        "scale": 1.1199999999999994,
+        "dx": 0,
+        "score": 329.3615686274456,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "scholar": {
+        "scale": 1.1199999999999994,
+        "dx": 2.25,
+        "score": 323.7349019607777,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "beret": {
+        "scale": 1.1199999999999994,
+        "dx": -2.25,
+        "score": 360.7694117646996,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "alpine": {
+        "scale": 1.1199999999999994,
+        "dx": 0,
+        "score": 356.28901960783554,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "nordic": {
+        "scale": 1.1249999999999993,
+        "dx": 0.5,
+        "score": 412.68823529411134,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "pith": {
+        "scale": 1.1149999999999995,
+        "dx": 1,
+        "score": 361.2278431372484,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "grandmaster": {
+        "scale": 1.1149999999999995,
+        "dx": 1,
+        "score": 357.59215686273865,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "tophat": {
+        "scale": 1.1149999999999995,
+        "dx": 1,
+        "score": 349.5325490196023,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "wizard": {
+        "scale": 1.1249999999999993,
+        "dx": 0,
+        "score": 326.8435294117576,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "viking": {
+        "scale": 1.1099999999999997,
+        "dx": 1,
+        "score": 352.0435294117569,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "halo": {
+        "scale": 1.1299999999999992,
+        "dx": 1,
+        "score": 353.6749019607786,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "samurai": {
+        "scale": 1.1249999999999993,
+        "dx": 0,
+        "score": 329.443529411758,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      }
+    }
+  },
+  "chill": {
+    "rig": {
+      "neck": 75,
+      "hip": 104,
+      "armL": 50.63185840707964,
+      "armR": 78.39646017699116,
+      "eyeY": 61,
+      "eyes": [
+        54.74513274336283,
+        73.25486725663717
+      ],
+      "skin": "#f0c39f"
+    },
+    "viewScale": 0.8259587020648976,
+    "baseline": 120,
+    "bodyJoin": 75,
+    "bodyStableFrom": 85,
+    "fits": {
+      "beanie": {
+        "scale": 1.2449999999999994,
+        "dx": 0,
+        "score": 543.7670588235163,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cap": {
+        "scale": 1.215,
+        "dx": 0.5,
+        "score": 468.47882352940076,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "headband": {
+        "scale": 1.1700000000000002,
+        "dx": -0.75,
+        "score": 452.84039215685135,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cowboy": {
+        "scale": 1.18,
+        "dx": 2.5,
+        "score": 373.6411764705812,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "laurels": {
+        "scale": 1.179999999999999,
+        "dx": 2.5,
+        "score": 383.2160784313634,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "crown": {
+        "scale": 1.1849999999999998,
+        "dx": -0.25,
+        "score": 355.12588235293396,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "ninja": {
+        "scale": 1.1949999999999996,
+        "dx": -2,
+        "score": 427.89803921567045,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "keycap": {
+        "scale": 1.2100000000000002,
+        "dx": -1,
+        "score": 435.9062745097907,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "goggles": {
+        "scale": 1.1899999999999997,
+        "dx": 2.5,
+        "score": 366.3439215686183,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "scholar": {
+        "scale": 1.184999999999999,
+        "dx": 1.75,
+        "score": 333.81568627450145,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "beret": {
+        "scale": 1.1849999999999998,
+        "dx": 0.25,
+        "score": 374.41843137254114,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "alpine": {
+        "scale": 1.215,
+        "dx": 1.5,
+        "score": 419.99058823528384,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "nordic": {
+        "scale": 1.1849999999999998,
+        "dx": 1.75,
+        "score": 390.1419607843039,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "pith": {
+        "scale": 1.1849999999999998,
+        "dx": -0.25,
+        "score": 419.6627450980284,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "grandmaster": {
+        "scale": 1.1999999999999986,
+        "dx": 1.5,
+        "score": 350.6874509803845,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "tophat": {
+        "scale": 1.1849999999999998,
+        "dx": 1,
+        "score": 420.84784313724583,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "wizard": {
+        "scale": 1.1949999999999996,
+        "dx": -0.25,
+        "score": 424.2443137254798,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "viking": {
+        "scale": 1.1999999999999986,
+        "dx": 1.5,
+        "score": 387.049411764696,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "halo": {
+        "scale": 1.184999999999999,
+        "dx": 1.25,
+        "score": 374.7980392156758,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "samurai": {
+        "scale": 1.184999999999999,
+        "dx": 1.5,
+        "score": 378.7392156862639,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      }
+    }
+  },
+  "nerd": {
+    "rig": {
+      "neck": 78,
+      "hip": 106,
+      "armL": 51.90796460176991,
+      "armR": 78.66902654867256
+    },
+    "viewScale": 0.7929203539823013,
+    "baseline": 120,
+    "bodyJoin": 78,
+    "bodyStableFrom": 88,
+    "fits": {
+      "beanie": {
+        "scale": 1.2499999999999993,
+        "dx": 1,
+        "score": 353.88196078430565,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cap": {
+        "scale": 1.2349999999999997,
+        "dx": 2.25,
+        "score": 307.5941176470523,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "headband": {
+        "scale": 1.2499999999999993,
+        "dx": 1.75,
+        "score": 314.58549019607415,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cowboy": {
+        "scale": 1.2549999999999992,
+        "dx": 0.5,
+        "score": 311.2701960784258,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "laurels": {
+        "scale": 1.2549999999999992,
+        "dx": 1,
+        "score": 298.80745098038835,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "crown": {
+        "scale": 1.2749999999999997,
+        "dx": 2.75,
+        "score": 307.2392156862698,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "ninja": {
+        "scale": 1.2549999999999992,
+        "dx": -10.75,
+        "score": 290.64470588234684,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "keycap": {
+        "scale": 1.2549999999999992,
+        "dx": 0.75,
+        "score": 286.1160784313686,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "goggles": {
+        "scale": 1.2549999999999992,
+        "dx": 0.5,
+        "score": 302.6854901960724,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "scholar": {
+        "scale": 1.2499999999999993,
+        "dx": 1.25,
+        "score": 352.136078431363,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "beret": {
+        "scale": 1.2550000000000001,
+        "dx": 1.25,
+        "score": 303.4654901960725,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "alpine": {
+        "scale": 1.2549999999999992,
+        "dx": -1.75,
+        "score": 296.884705882348,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "nordic": {
+        "scale": 1.2349999999999997,
+        "dx": -1,
+        "score": 302.572156862741,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "pith": {
+        "scale": 1.2349999999999997,
+        "dx": -0.5,
+        "score": 329.9607843137202,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "grandmaster": {
+        "scale": 1.2499999999999993,
+        "dx": 1.25,
+        "score": 335.67215686274403,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "tophat": {
+        "scale": 1.2499999999999993,
+        "dx": 0,
+        "score": 308.1203921568574,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "wizard": {
+        "scale": 1.2399999999999995,
+        "dx": -2.75,
+        "score": 291.42705882352226,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "viking": {
+        "scale": 1.2299999999999998,
+        "dx": -2,
+        "score": 285.1921568627391,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "halo": {
+        "scale": 1.2549999999999992,
+        "dx": -1.25,
+        "score": 292.3290196078395,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "samurai": {
+        "scale": 1.2249999999999999,
+        "dx": 0.5,
+        "score": 332.5223529411714,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      }
+    }
+  },
+  "robot": {
+    "rig": {
+      "neck": 74,
+      "hip": 106,
+      "armL": 49.19337373737373,
+      "armR": 78.45818181818183,
+      "eyeY": 61,
+      "eyes": [
+        56.25729292929293,
+        71.39426262626263
+      ],
+      "skin": "#132630",
+      "screen": true
+    },
+    "viewScale": 0.9050505050505055,
+    "baseline": 120,
+    "bodyJoin": 74,
+    "bodyStableFrom": 84,
+    "fits": {
+      "beanie": {
+        "scale": 1.1149999999999995,
+        "dx": -0.75,
+        "score": 418.56392156861426,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cap": {
+        "scale": 1.09,
+        "dx": 2.25,
+        "score": 390.99843137253845,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "headband": {
+        "scale": 1.1249999999999993,
+        "dx": 0,
+        "score": 373.6501960784206,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cowboy": {
+        "scale": 1.1249999999999993,
+        "dx": -1,
+        "score": 360.91764705881207,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "laurels": {
+        "scale": 1.1049999999999998,
+        "dx": 0.25,
+        "score": 400.62274509802666,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "crown": {
+        "scale": 1.1149999999999995,
+        "dx": -0.75,
+        "score": 355.8196078431275,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "ninja": {
+        "scale": 1.09,
+        "dx": 3.25,
+        "score": 360.0047058823449,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "keycap": {
+        "scale": 1.09,
+        "dx": 0.25,
+        "score": 332.08352941175553,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "goggles": {
+        "scale": 1.1249999999999993,
+        "dx": 0.25,
+        "score": 344.9878431372469,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "scholar": {
+        "scale": 1.09,
+        "dx": 0,
+        "score": 348.91058823528476,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "beret": {
+        "scale": 1.1199999999999994,
+        "dx": -3.5,
+        "score": 429.3003921568515,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "alpine": {
+        "scale": 1.09,
+        "dx": -1,
+        "score": 418.8145098039113,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "nordic": {
+        "scale": 1.0850000000000002,
+        "dx": -0.75,
+        "score": 475.1482352941064,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "pith": {
+        "scale": 1.0850000000000002,
+        "dx": -1,
+        "score": 506.34470588234177,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "grandmaster": {
+        "scale": 1.09,
+        "dx": 0,
+        "score": 393.11215686273545,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "tophat": {
+        "scale": 1.0850000000000002,
+        "dx": -0.25,
+        "score": 472.80392156861535,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "wizard": {
+        "scale": 1.09,
+        "dx": -1,
+        "score": 363.89647058822675,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "viking": {
+        "scale": 1.09,
+        "dx": 0,
+        "score": 369.5470588235188,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "halo": {
+        "scale": 1.1249999999999993,
+        "dx": -0.5,
+        "score": 405.3756862744978,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "samurai": {
+        "scale": 1.1249999999999993,
+        "dx": -1,
+        "score": 389.24705882351697,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      }
+    }
+  },
+  "alien": {
+    "rig": {
+      "neck": 77,
+      "hip": 106,
+      "armL": 49.89928057553958,
+      "armR": 80.51442032214935,
+      "eyeY": 64,
+      "eyes": [
+        51.87445088177247,
+        77.55166486280002
+      ],
+      "skin": "#7edca9"
+    },
+    "viewScale": 0.7130578722862418,
+    "baseline": 120,
+    "bodyJoin": 77,
+    "bodyStableFrom": 87,
+    "fits": {
+      "beanie": {
+        "scale": 1.3849999999999991,
+        "dx": 1,
+        "score": 419.79294117646066,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cap": {
+        "scale": 1.39,
+        "dx": 0.5,
+        "score": 438.7937254901849,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "headband": {
+        "scale": 1.39,
+        "dx": 1.5,
+        "score": 456.0866666666521,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cowboy": {
+        "scale": 1.3949999999999998,
+        "dx": -0.5,
+        "score": 416.42196078430175,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "laurels": {
+        "scale": 1.3799999999999992,
+        "dx": 1,
+        "score": 491.89568627449535,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "crown": {
+        "scale": 1.39,
+        "dx": -0.5,
+        "score": 435.7725490195956,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "ninja": {
+        "scale": 1.3650000000000004,
+        "dx": -0.5,
+        "score": 446.7803921568496,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "keycap": {
+        "scale": 1.34,
+        "dx": 0.75,
+        "score": 461.8086274509687,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "goggles": {
+        "scale": 1.3350000000000002,
+        "dx": 0.5,
+        "score": 447.1854901960658,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "scholar": {
+        "scale": 1.3350000000000002,
+        "dx": 1.5,
+        "score": 446.459607843123,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "beret": {
+        "scale": 1.3350000000000002,
+        "dx": 0.25,
+        "score": 440.01450980391536,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "alpine": {
+        "scale": 1.3750000000000002,
+        "dx": 0,
+        "score": 482.23843137254227,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "nordic": {
+        "scale": 1.3750000000000002,
+        "dx": 0,
+        "score": 506.1533333333195,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "pith": {
+        "scale": 1.3750000000000002,
+        "dx": -0.5,
+        "score": 449.21411764705215,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "grandmaster": {
+        "scale": 1.34,
+        "dx": 0.75,
+        "score": 479.1760784313561,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "tophat": {
+        "scale": 1.3750000000000002,
+        "dx": 0.25,
+        "score": 459.65333333332325,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "wizard": {
+        "scale": 1.39,
+        "dx": 0.5,
+        "score": 472.613333333319,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "viking": {
+        "scale": 1.385,
+        "dx": -0.5,
+        "score": 514.3345098039073,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "halo": {
+        "scale": 1.385,
+        "dx": -0.5,
+        "score": 521.4745098039099,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "samurai": {
+        "scale": 1.3350000000000002,
+        "dx": 0.25,
+        "score": 456.4078431372483,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      }
+    }
+  },
+  "zombie": {
+    "rig": {
+      "neck": 79,
+      "hip": 104,
+      "armL": 48.52225214826216,
+      "armR": 79.02526612799794
+    },
+    "viewScale": 0.7182249583173014,
+    "baseline": 120,
+    "bodyJoin": 79,
+    "bodyStableFrom": 89,
+    "fits": {
+      "beanie": {
+        "scale": 1.3699999999999994,
+        "dx": -1,
+        "score": 714.9815686274198,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cap": {
+        "scale": 1.3599999999999997,
+        "dx": -2.5,
+        "score": 721.1443137254564,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "headband": {
+        "scale": 1.3849999999999991,
+        "dx": -1.5,
+        "score": 726.4376470587933,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cowboy": {
+        "scale": 1.3699999999999994,
+        "dx": -6.5,
+        "score": 734.0258823529089,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "laurels": {
+        "scale": 1.3299999999999994,
+        "dx": -1.75,
+        "score": 786.1450980391771,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "crown": {
+        "scale": 1.3699999999999994,
+        "dx": -1,
+        "score": 758.2399999999674,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "ninja": {
+        "scale": 1.3299999999999994,
+        "dx": -0.5,
+        "score": 769.2360784313362,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "keycap": {
+        "scale": 1.3699999999999994,
+        "dx": -1,
+        "score": 798.413725490156,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "goggles": {
+        "scale": 1.3749999999999993,
+        "dx": -2.5,
+        "score": 778.8321568627066,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "scholar": {
+        "scale": 1.3299999999999994,
+        "dx": -4.25,
+        "score": 768.523921568591,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "beret": {
+        "scale": 1.3749999999999993,
+        "dx": -2.75,
+        "score": 722.7478431372214,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "alpine": {
+        "scale": 1.3650000000000004,
+        "dx": -3.25,
+        "score": 720.9160784313373,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "nordic": {
+        "scale": 1.3700000000000003,
+        "dx": -6.5,
+        "score": 743.3749019607513,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "pith": {
+        "scale": 1.3749999999999993,
+        "dx": -5.25,
+        "score": 728.8572549019226,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "grandmaster": {
+        "scale": 1.3800000000000001,
+        "dx": -4,
+        "score": 730.4823529411422,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "tophat": {
+        "scale": 1.3299999999999994,
+        "dx": -4.25,
+        "score": 791.3627450980018,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "wizard": {
+        "scale": 1.3299999999999994,
+        "dx": -5.5,
+        "score": 790.7376470587814,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "viking": {
+        "scale": 1.3299999999999994,
+        "dx": -5.75,
+        "score": 808.7705882352584,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "halo": {
+        "scale": 1.3649999999999995,
+        "dx": -1.25,
+        "score": 810.9423529411397,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "samurai": {
+        "scale": 1.3300000000000003,
+        "dx": -1.75,
+        "score": 790.4011764705543,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      }
+    }
+  },
+  "ghost": {
+    "rig": {
+      "neck": 78,
+      "hip": 105,
+      "armL": 47.15044247787611,
+      "armR": 81.84070796460176,
+      "eyeY": 59,
+      "eyes": [
+        56.07079646017699,
+        72.92035398230088
+      ],
+      "skin": "#fff0d5",
+      "floating": true
+    },
+    "viewScale": 0.7566033912044857,
+    "baseline": 120,
+    "bodyJoin": 78,
+    "bodyStableFrom": 88,
+    "fits": {
+      "beanie": {
+        "scale": 1.309999999999999,
+        "dx": 0,
+        "score": 418.949411764687,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cap": {
+        "scale": 1.3199999999999996,
+        "dx": -0.25,
+        "score": 401.0203921568445,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "headband": {
+        "scale": 1.309999999999999,
+        "dx": -0.5,
+        "score": 429.1850980391957,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cowboy": {
+        "scale": 1.2950000000000002,
+        "dx": -0.75,
+        "score": 412.8494117646875,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "laurels": {
+        "scale": 1.2949999999999993,
+        "dx": 0,
+        "score": 422.63764705880544,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "crown": {
+        "scale": 1.3249999999999995,
+        "dx": 0,
+        "score": 422.212549019587,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "ninja": {
+        "scale": 1.3199999999999996,
+        "dx": 9,
+        "score": 417.9682352940982,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "keycap": {
+        "scale": 1.3199999999999996,
+        "dx": -0.25,
+        "score": 415.70666666664454,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "goggles": {
+        "scale": 1.2949999999999993,
+        "dx": 0.5,
+        "score": 407.9576470588038,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "scholar": {
+        "scale": 1.2949999999999993,
+        "dx": 0.5,
+        "score": 435.6462745097843,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "beret": {
+        "scale": 1.309999999999999,
+        "dx": 0,
+        "score": 418.3690196078248,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "alpine": {
+        "scale": 1.3099999999999998,
+        "dx": 1,
+        "score": 422.56823529409996,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "nordic": {
+        "scale": 1.2949999999999993,
+        "dx": 0.5,
+        "score": 438.5168627450806,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "pith": {
+        "scale": 1.2949999999999993,
+        "dx": 0.5,
+        "score": 418.5235294117471,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "grandmaster": {
+        "scale": 1.309999999999999,
+        "dx": 0,
+        "score": 434.09647058821486,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "tophat": {
+        "scale": 1.309999999999999,
+        "dx": 0,
+        "score": 426.0250980391947,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "wizard": {
+        "scale": 1.3099999999999998,
+        "dx": -2.75,
+        "score": 410.3898039215494,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "viking": {
+        "scale": 1.2949999999999993,
+        "dx": -1,
+        "score": 414.0658823529215,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "halo": {
+        "scale": 1.309999999999999,
+        "dx": 1,
+        "score": 393.65764705880673,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "samurai": {
+        "scale": 1.3099999999999998,
+        "dx": -0.5,
+        "score": 426.2917647058647,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      }
+    }
+  },
+  "dog": {
+    "rig": {
+      "neck": 78,
+      "hip": 105,
+      "armL": 50.629110567817904,
+      "armR": 77.59842980613617,
+      "eyeY": 63,
+      "eyes": [
+        55.623428945284246,
+        72.60411142866982
+      ],
+      "skin": "#e9994a"
+    },
+    "viewScale": 0.7713233015392036,
+    "baseline": 120,
+    "bodyJoin": 78,
+    "bodyStableFrom": 88,
+    "fits": {
+      "beanie": {
+        "scale": 1.2950000000000002,
+        "dx": -0.5,
+        "score": 356.191764705872,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cap": {
+        "scale": 1.2950000000000002,
+        "dx": 0.25,
+        "score": 337.96117647058026,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "headband": {
+        "scale": 1.2949999999999993,
+        "dx": 0.75,
+        "score": 331.06862745097106,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cowboy": {
+        "scale": 1.2749999999999997,
+        "dx": 1,
+        "score": 348.8690196078315,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "laurels": {
+        "scale": 1.2950000000000002,
+        "dx": 1,
+        "score": 343.25450980391275,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "crown": {
+        "scale": 1.2950000000000002,
+        "dx": 0.75,
+        "score": 361.92313725489146,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "ninja": {
+        "scale": 1.2900000000000003,
+        "dx": 3,
+        "score": 372.06666666665427,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "keycap": {
+        "scale": 1.2800000000000005,
+        "dx": 1,
+        "score": 370.37960784312645,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "goggles": {
+        "scale": 1.2900000000000003,
+        "dx": -0.5,
+        "score": 365.17019607841956,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "scholar": {
+        "scale": 1.2849999999999995,
+        "dx": 0.5,
+        "score": 396.9596078431236,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "beret": {
+        "scale": 1.2749999999999997,
+        "dx": -0.25,
+        "score": 386.4815686274438,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "alpine": {
+        "scale": 1.2850000000000004,
+        "dx": 0.5,
+        "score": 403.1384313725414,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "nordic": {
+        "scale": 1.2849999999999995,
+        "dx": 1.25,
+        "score": 359.51058823528797,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "pith": {
+        "scale": 1.2899999999999994,
+        "dx": 0.75,
+        "score": 416.37294117646456,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "grandmaster": {
+        "scale": 1.2849999999999995,
+        "dx": 0,
+        "score": 390.12392156862103,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "tophat": {
+        "scale": 1.2850000000000004,
+        "dx": 0.75,
+        "score": 352.42784313724724,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "wizard": {
+        "scale": 1.2849999999999995,
+        "dx": -2,
+        "score": 387.65450980391046,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "viking": {
+        "scale": 1.2849999999999995,
+        "dx": 0.5,
+        "score": 373.23960784312777,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "halo": {
+        "scale": 1.2749999999999997,
+        "dx": -1.5,
+        "score": 428.9290196078333,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "samurai": {
+        "scale": 1.2550000000000001,
+        "dx": 0.5,
+        "score": 368.1549019607734,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      }
+    }
+  },
+  "goldbot": {
+    "rig": {
+      "neck": 80,
+      "hip": 108,
+      "armL": 49.24817855492768,
+      "armR": 80.90528485623912,
+      "eyeY": 66,
+      "eyes": [
+        56.922628567366814,
+        73.23083484379998
+      ],
+      "skin": "#412438",
+      "screen": true
+    },
+    "viewScale": 0.7961047730745996,
+    "baseline": 120,
+    "bodyJoin": 80,
+    "bodyStableFrom": 90,
+    "fits": {
+      "beanie": {
+        "scale": 1.2049999999999994,
+        "dx": 0.75,
+        "score": 694.6549019607452,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cap": {
+        "scale": 1.219999999999999,
+        "dx": 0,
+        "score": 715.8450980391802,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "headband": {
+        "scale": 1.2249999999999999,
+        "dx": 0,
+        "score": 654.8909803921198,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cowboy": {
+        "scale": 1.2249999999999999,
+        "dx": 0,
+        "score": 651.1772549019303,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "laurels": {
+        "scale": 1.224999999999999,
+        "dx": -0.5,
+        "score": 673.5788235293794,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "crown": {
+        "scale": 1.2049999999999994,
+        "dx": 0,
+        "score": 719.6321568627143,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "ninja": {
+        "scale": 1.219999999999999,
+        "dx": 4.5,
+        "score": 667.2372549019319,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "keycap": {
+        "scale": 1.224999999999999,
+        "dx": 0,
+        "score": 638.8376470587955,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "goggles": {
+        "scale": 1.2249999999999999,
+        "dx": 0.75,
+        "score": 619.9082352940937,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "scholar": {
+        "scale": 1.2249999999999999,
+        "dx": 0.75,
+        "score": 616.5215686274238,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "beret": {
+        "scale": 1.2149999999999992,
+        "dx": 0.5,
+        "score": 708.8478431372213,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "alpine": {
+        "scale": 1.2249999999999999,
+        "dx": 0.25,
+        "score": 706.1850980391835,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "nordic": {
+        "scale": 1.2349999999999997,
+        "dx": 0,
+        "score": 701.5443137254582,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "pith": {
+        "scale": 1.2249999999999999,
+        "dx": 0,
+        "score": 642.2501960783995,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "grandmaster": {
+        "scale": 1.2349999999999997,
+        "dx": 0.25,
+        "score": 669.6886274509498,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "tophat": {
+        "scale": 1.2149999999999992,
+        "dx": 0.5,
+        "score": 692.3921568627111,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "wizard": {
+        "scale": 1.2449999999999994,
+        "dx": 0.75,
+        "score": 723.6623529411428,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "viking": {
+        "scale": 1.2249999999999999,
+        "dx": -0.5,
+        "score": 658.7686274509497,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "halo": {
+        "scale": 1.2249999999999999,
+        "dx": 0.75,
+        "score": 634.3082352940864,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "samurai": {
+        "scale": 1.2349999999999997,
+        "dx": 0.25,
+        "score": 651.5698039215391,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      }
+    }
+  },
+  "ember": {
+    "rig": {
+      "neck": 93,
+      "hip": 112,
+      "armL": 46.15929203539824,
+      "armR": 81.84070796460176,
+      "eyeY": 79,
+      "eyes": [
+        53.09734513274337,
+        73.91150442477876
+      ],
+      "skin": "#403039"
+    },
+    "viewScale": 0.8929283265566454,
+    "baseline": 120,
+    "bodyJoin": 93,
+    "bodyStableFrom": 103,
+    "fits": {
+      "beanie": {
+        "scale": 1.1099999999999988,
+        "dx": 0,
+        "score": 616.5866666666415,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cap": {
+        "scale": 1.1099999999999988,
+        "dx": 0,
+        "score": 536.0011764705647,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "headband": {
+        "scale": 1.1099999999999988,
+        "dx": 0,
+        "score": 561.6611764705613,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cowboy": {
+        "scale": 1.1099999999999988,
+        "dx": 2.25,
+        "score": 533.4835294117407,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "laurels": {
+        "scale": 1.1099999999999988,
+        "dx": 0,
+        "score": 553.8592156862522,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "crown": {
+        "scale": 1.1099999999999988,
+        "dx": 0,
+        "score": 472.81764705880585,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "ninja": {
+        "scale": 1.1149999999999995,
+        "dx": 6.75,
+        "score": 725.5470588234834,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "keycap": {
+        "scale": 1.1099999999999997,
+        "dx": 0,
+        "score": 468.23764705880853,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "goggles": {
+        "scale": 1.1099999999999997,
+        "dx": 0.25,
+        "score": 555.0823529411427,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "scholar": {
+        "scale": 1.1099999999999988,
+        "dx": 1.25,
+        "score": 469.01411764704403,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "beret": {
+        "scale": 1.1099999999999988,
+        "dx": 0,
+        "score": 578.593333333307,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "alpine": {
+        "scale": 1.1049999999999989,
+        "dx": 1.25,
+        "score": 596.9564705882038,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "nordic": {
+        "scale": 1.099999999999999,
+        "dx": -0.5,
+        "score": 589.5698039215424,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "pith": {
+        "scale": 1.099999999999999,
+        "dx": -0.5,
+        "score": 560.2270588235067,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "grandmaster": {
+        "scale": 1.1099999999999988,
+        "dx": 0,
+        "score": 576.3176470588003,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "tophat": {
+        "scale": 1.1099999999999988,
+        "dx": 0,
+        "score": 492.1709803921388,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "wizard": {
+        "scale": 1.1099999999999997,
+        "dx": 0,
+        "score": 502.65294117645357,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "viking": {
+        "scale": 1.1049999999999989,
+        "dx": 1.25,
+        "score": 534.7086274509611,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "halo": {
+        "scale": 1.1099999999999988,
+        "dx": 0,
+        "score": 631.2803921568344,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "samurai": {
+        "scale": 1.0899999999999992,
+        "dx": -0.5,
+        "score": 534.3113725490034,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      }
+    }
+  },
+  "torch": {
+    "rig": {
+      "neck": 78,
+      "hip": 102,
+      "armL": 50.50512581547064,
+      "armR": 80.47716682199442,
+      "eyeY": 66,
+      "eyes": [
+        56.49953401677539,
+        75.48182665424045
+      ],
+      "skin": "#ffb31b",
+      "floating": true
+    },
+    "viewScale": 0.9940975458216839,
+    "baseline": 120,
+    "bodyJoin": 78,
+    "bodyStableFrom": 88,
+    "fits": {
+      "beanie": {
+        "scale": 1.0050000000000001,
+        "dx": 1.5,
+        "score": 303.3423529411759,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cap": {
+        "scale": 0.9650000000000002,
+        "dx": 1,
+        "score": 332.96666666666596,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "headband": {
+        "scale": 1.015,
+        "dx": 0.75,
+        "score": 282.35921568627293,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cowboy": {
+        "scale": 0.9700000000000002,
+        "dx": 1.75,
+        "score": 326.10235294117496,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "laurels": {
+        "scale": 1.0050000000000001,
+        "dx": 1.5,
+        "score": 305.23843137254727,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "crown": {
+        "scale": 0.9450000000000002,
+        "dx": 1.25,
+        "score": 378.99372549019364,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "ninja": {
+        "scale": 0.9450000000000002,
+        "dx": 8.75,
+        "score": 389.092549019606,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "keycap": {
+        "scale": 0.9450000000000002,
+        "dx": 1.25,
+        "score": 370.0701960784306,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "goggles": {
+        "scale": 0.9450000000000002,
+        "dx": 1.25,
+        "score": 377.3764705882326,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "scholar": {
+        "scale": 0.9150000000000001,
+        "dx": 2.75,
+        "score": 389.22901960784054,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "beret": {
+        "scale": 0.9650000000000002,
+        "dx": -1,
+        "score": 378.5164705882346,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "alpine": {
+        "scale": 1.0050000000000001,
+        "dx": 0.5,
+        "score": 358.1149019607817,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "nordic": {
+        "scale": 0.9650000000000002,
+        "dx": 1,
+        "score": 362.4525490196059,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "pith": {
+        "scale": 0.9650000000000002,
+        "dx": 0,
+        "score": 359.19333333333117,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "grandmaster": {
+        "scale": 0.9600000000000002,
+        "dx": 2,
+        "score": 372.9556862745064,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "tophat": {
+        "scale": 0.9700000000000002,
+        "dx": 0,
+        "score": 360.903529411763,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "wizard": {
+        "scale": 0.9700000000000002,
+        "dx": 1,
+        "score": 367.3823529411745,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "viking": {
+        "scale": 0.9150000000000001,
+        "dx": 1.75,
+        "score": 383.5823529411746,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "halo": {
+        "scale": 0.9450000000000002,
+        "dx": 1.25,
+        "score": 357.30078431372345,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "samurai": {
+        "scale": 1.0050000000000001,
+        "dx": 0.5,
+        "score": 331.2462745098039,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      }
+    }
+  },
+  "blaze": {
+    "rig": {
+      "neck": 77,
+      "hip": 101,
+      "armL": 45.84470950365527,
+      "armR": 83.0171604463255,
+      "eyeY": 64,
+      "eyes": [
+        55.626933435936905,
+        74.21315890727202
+      ],
+      "skin": "#ffbb26",
+      "floating": true
+    },
+    "viewScale": 0.861869949980762,
+    "baseline": 120,
+    "bodyJoin": 77,
+    "bodyStableFrom": 87,
+    "fits": {
+      "beanie": {
+        "scale": 1.1349999999999991,
+        "dx": 0.5,
+        "score": 1018.9317647058618,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cap": {
+        "scale": 1.135,
+        "dx": 0.5,
+        "score": 1090.8262745097811,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "headband": {
+        "scale": 1.1349999999999991,
+        "dx": -1.75,
+        "score": 1151.2823529411637,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cowboy": {
+        "scale": 1.1749999999999992,
+        "dx": -1,
+        "score": 1192.5686274509596,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "laurels": {
+        "scale": 1.1349999999999991,
+        "dx": 0.5,
+        "score": 1080.388627450963,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "crown": {
+        "scale": 1.1499999999999997,
+        "dx": -0.5,
+        "score": 1158.0325490195903,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "ninja": {
+        "scale": 1.1349999999999991,
+        "dx": 3.75,
+        "score": 1100.7101960784098,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "keycap": {
+        "scale": 1.139999999999999,
+        "dx": -3,
+        "score": 1060.812549019586,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "goggles": {
+        "scale": 1.1749999999999992,
+        "dx": 0,
+        "score": 1110.3827450980193,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "scholar": {
+        "scale": 1.139999999999999,
+        "dx": -1.75,
+        "score": 1094.6062745097847,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "beret": {
+        "scale": 1.1699999999999993,
+        "dx": 0,
+        "score": 1075.4180392156704,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "alpine": {
+        "scale": 1.14,
+        "dx": -1.75,
+        "score": 1021.306666666648,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "nordic": {
+        "scale": 1.1549999999999996,
+        "dx": -3,
+        "score": 1031.7647058823338,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "pith": {
+        "scale": 1.1749999999999992,
+        "dx": -1,
+        "score": 1119.3027450980237,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "grandmaster": {
+        "scale": 1.1499999999999997,
+        "dx": 1.25,
+        "score": 1010.9396078431162,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "tophat": {
+        "scale": 1.1099999999999997,
+        "dx": 2.25,
+        "score": 1212.860784313711,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "wizard": {
+        "scale": 1.1499999999999997,
+        "dx": -0.25,
+        "score": 921.260784313707,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "viking": {
+        "scale": 1.1749999999999992,
+        "dx": -1,
+        "score": 1200.7196078431234,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "halo": {
+        "scale": 1.1749999999999992,
+        "dx": -1,
+        "score": 1157.305882352925,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "samurai": {
+        "scale": 1.144999999999999,
+        "dx": 3.75,
+        "score": 1124.9619607842994,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      }
+    }
+  },
+  "inferno": {
+    "rig": {
+      "neck": 79,
+      "hip": 106,
+      "armL": 45.2359728149202,
+      "armR": 84.53421842895526,
+      "eyeY": 65,
+      "eyes": [
+        55.06053421842897,
+        73.72720088509561
+      ],
+      "skin": "#423039"
+    },
+    "viewScale": 0.8850956219377273,
+    "baseline": 120,
+    "bodyJoin": 79,
+    "bodyStableFrom": 89,
+    "fits": {
+      "beanie": {
+        "scale": 1.1099999999999988,
+        "dx": 1,
+        "score": 860.2788235293664,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cap": {
+        "scale": 1.1049999999999989,
+        "dx": 1,
+        "score": 853.7462745097577,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "headband": {
+        "scale": 1.1049999999999989,
+        "dx": 2.25,
+        "score": 873.0529411764275,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cowboy": {
+        "scale": 1.1099999999999988,
+        "dx": 1,
+        "score": 874.9243137254464,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "laurels": {
+        "scale": 1.1049999999999989,
+        "dx": 2,
+        "score": 836.2258823528973,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "crown": {
+        "scale": 1.1049999999999989,
+        "dx": 1,
+        "score": 825.8392156862351,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "ninja": {
+        "scale": 1.1049999999999989,
+        "dx": -1.25,
+        "score": 716.3513725489807,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "keycap": {
+        "scale": 1.1049999999999989,
+        "dx": 1,
+        "score": 811.39882352937,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "goggles": {
+        "scale": 1.1049999999999989,
+        "dx": 1,
+        "score": 815.7960784313328,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "scholar": {
+        "scale": 1.099999999999999,
+        "dx": 1,
+        "score": 857.8172549019208,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "beret": {
+        "scale": 1.1099999999999988,
+        "dx": 1,
+        "score": 831.2925490195648,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "alpine": {
+        "scale": 1.1049999999999989,
+        "dx": 2,
+        "score": 851.5650980391722,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "nordic": {
+        "scale": 1.1049999999999989,
+        "dx": 2,
+        "score": 834.6152941176023,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "pith": {
+        "scale": 1.0999999999999999,
+        "dx": 1,
+        "score": 834.5329411764255,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "grandmaster": {
+        "scale": 1.1049999999999989,
+        "dx": 1,
+        "score": 801.0827450979981,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "tophat": {
+        "scale": 1.099999999999999,
+        "dx": 1,
+        "score": 806.6705882352528,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "wizard": {
+        "scale": 1.14,
+        "dx": 1,
+        "score": 863.0874509803492,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "viking": {
+        "scale": 1.1099999999999988,
+        "dx": 1,
+        "score": 774.6509803921155,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "halo": {
+        "scale": 1.1099999999999997,
+        "dx": 1,
+        "score": 791.803921568587,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "samurai": {
+        "scale": 1.0899999999999992,
+        "dx": 1.5,
+        "score": 731.3098039215241,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      }
+    }
+  },
+  "phoenix": {
+    "rig": {
+      "neck": 79,
+      "hip": 105,
+      "armL": 44.575043536979784,
+      "armR": 83.42495646302021,
+      "floating": false
+    },
+    "viewScale": 0.7961047730745996,
+    "baseline": 120,
+    "bodyJoin": 79,
+    "bodyStableFrom": 89,
+    "fits": {
+      "beanie": {
+        "scale": 1.219999999999999,
+        "dx": 0,
+        "score": 1107.2376470587988,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cap": {
+        "scale": 1.2449999999999994,
+        "dx": 0.25,
+        "score": 1141.0215686274291,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "headband": {
+        "scale": 1.2399999999999995,
+        "dx": 1,
+        "score": 1113.938431372529,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cowboy": {
+        "scale": 1.2449999999999994,
+        "dx": 0.25,
+        "score": 1115.0411764705689,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "laurels": {
+        "scale": 1.2299999999999998,
+        "dx": 0.75,
+        "score": 1094.6509803921338,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "crown": {
+        "scale": 1.2149999999999992,
+        "dx": -0.25,
+        "score": 1097.5831372548782,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "ninja": {
+        "scale": 1.2299999999999989,
+        "dx": 2.75,
+        "score": 1048.8878431372298,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "keycap": {
+        "scale": 1.2399999999999987,
+        "dx": 1,
+        "score": 1101.3294117646763,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "goggles": {
+        "scale": 1.2399999999999987,
+        "dx": 0.75,
+        "score": 1120.5796078431106,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "scholar": {
+        "scale": 1.2449999999999994,
+        "dx": 0.25,
+        "score": 1096.930980392129,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "beret": {
+        "scale": 1.2299999999999989,
+        "dx": 0.75,
+        "score": 1104.7654901960536,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "alpine": {
+        "scale": 1.22,
+        "dx": 1.25,
+        "score": 1119.4094117646775,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "nordic": {
+        "scale": 1.2299999999999989,
+        "dx": 0.75,
+        "score": 1105.2858823529152,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "pith": {
+        "scale": 1.2349999999999997,
+        "dx": 0.75,
+        "score": 1108.3580392156664,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "grandmaster": {
+        "scale": 1.2399999999999995,
+        "dx": 1,
+        "score": 1134.679215686248,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "tophat": {
+        "scale": 1.219999999999999,
+        "dx": 0,
+        "score": 1111.4458823529164,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "wizard": {
+        "scale": 1.2449999999999994,
+        "dx": 0.25,
+        "score": 1127.158823529386,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "viking": {
+        "scale": 1.2299999999999998,
+        "dx": 0.75,
+        "score": 1120.883921568605,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "halo": {
+        "scale": 1.2149999999999992,
+        "dx": 1,
+        "score": 1091.336862745074,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "samurai": {
+        "scale": 1.2449999999999994,
+        "dx": 1.5,
+        "score": 1122.8258823529127,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      }
+    }
+  },
+  "sun": {
+    "rig": {
+      "neck": 89,
+      "hip": 107,
+      "armL": 48.46031580773902,
+      "armR": 79.92837064029152,
+      "eyeY": 73,
+      "eyes": [
+        55.34395280235988,
+        74.02811035918792
+      ],
+      "skin": "#fabc32",
+      "floating": true
+    },
+    "viewScale": 0.7773728960610795,
+    "baseline": 120,
+    "bodyJoin": 89,
+    "bodyStableFrom": 99,
+    "fits": {
+      "beanie": {
+        "scale": 1.265,
+        "dx": 0.25,
+        "score": 772.6031372548828,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cap": {
+        "scale": 1.2749999999999997,
+        "dx": 0.75,
+        "score": 734.4384313725325,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "headband": {
+        "scale": 1.2749999999999997,
+        "dx": 1.25,
+        "score": 731.418039215671,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cowboy": {
+        "scale": 1.265,
+        "dx": 1,
+        "score": 672.434901960768,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "laurels": {
+        "scale": 1.2749999999999997,
+        "dx": 1.5,
+        "score": 707.0811764705751,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "crown": {
+        "scale": 1.2799999999999996,
+        "dx": -0.5,
+        "score": 809.040392156839,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "ninja": {
+        "scale": 1.305,
+        "dx": 2.25,
+        "score": 901.1972549019289,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "keycap": {
+        "scale": 1.2749999999999997,
+        "dx": 1,
+        "score": 784.6525490195876,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "goggles": {
+        "scale": 1.305,
+        "dx": 0.5,
+        "score": 780.7317647058576,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "scholar": {
+        "scale": 1.2749999999999997,
+        "dx": 1.75,
+        "score": 810.0047058823276,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "beret": {
+        "scale": 1.2449999999999994,
+        "dx": 1.5,
+        "score": 816.8792156862502,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "alpine": {
+        "scale": 1.3149999999999997,
+        "dx": 1,
+        "score": 780.6827450980168,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "nordic": {
+        "scale": 1.2749999999999997,
+        "dx": -0.5,
+        "score": 832.6247058823243,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "pith": {
+        "scale": 1.2599999999999991,
+        "dx": 0.25,
+        "score": 722.8529411764534,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "grandmaster": {
+        "scale": 1.2599999999999991,
+        "dx": 0.25,
+        "score": 842.2545098038934,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "tophat": {
+        "scale": 1.2749999999999997,
+        "dx": -0.5,
+        "score": 746.9247058823354,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "wizard": {
+        "scale": 1.2749999999999997,
+        "dx": 1,
+        "score": 749.1647058823353,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "viking": {
+        "scale": 1.2449999999999994,
+        "dx": 0.5,
+        "score": 715.6356862744898,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "halo": {
+        "scale": 1.265,
+        "dx": 1.25,
+        "score": 767.3537254901802,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "samurai": {
+        "scale": 1.26,
+        "dx": 1.5,
+        "score": 769.6184313725294,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      }
+    }
+  },
+  "snow": {
+    "rig": {
+      "neck": 84,
+      "hip": 112,
+      "armL": 47.295932451083864,
+      "armR": 83.96849882276528,
+      "eyeY": 73,
+      "eyes": [
+        56.21628643338475,
+        74.05699439798653
+      ],
+      "skin": "#f4f4ff",
+      "floating": true
+    },
+    "viewScale": 0.909312332548511,
+    "baseline": 120,
+    "bodyJoin": 84,
+    "bodyStableFrom": 94,
+    "fits": {
+      "beanie": {
+        "scale": 1.0899999999999992,
+        "dx": 1.25,
+        "score": 449.0372549019352,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cap": {
+        "scale": 1.094999999999999,
+        "dx": 0.75,
+        "score": 446.00745098037305,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "headband": {
+        "scale": 1.0899999999999992,
+        "dx": 0.5,
+        "score": 431.15137254899963,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "cowboy": {
+        "scale": 1.099999999999999,
+        "dx": 1,
+        "score": 438.9419607842909,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "laurels": {
+        "scale": 1.0899999999999992,
+        "dx": 1.25,
+        "score": 438.0066666666463,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "crown": {
+        "scale": 1.0899999999999992,
+        "dx": 0.5,
+        "score": 447.3513725489958,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "ninja": {
+        "scale": 1.0799999999999994,
+        "dx": 0.75,
+        "score": 484.4466666666398,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "keycap": {
+        "scale": 1.099999999999999,
+        "dx": 1,
+        "score": 439.90588235292495,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "goggles": {
+        "scale": 1.099999999999999,
+        "dx": 1,
+        "score": 440.44509803919186,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "scholar": {
+        "scale": 1.0899999999999992,
+        "dx": 1.25,
+        "score": 457.95294117645034,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "beret": {
+        "scale": 1.0899999999999992,
+        "dx": 0.5,
+        "score": 429.05607843134806,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "alpine": {
+        "scale": 1.099999999999999,
+        "dx": 1,
+        "score": 447.4047058823345,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "nordic": {
+        "scale": 1.099999999999999,
+        "dx": 1,
+        "score": 433.28431372547027,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "pith": {
+        "scale": 1.0899999999999992,
+        "dx": 1.25,
+        "score": 432.6776470588009,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "grandmaster": {
+        "scale": 1.0899999999999992,
+        "dx": 0.5,
+        "score": 428.2596078431132,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "tophat": {
+        "scale": 1.0899999999999992,
+        "dx": 0.5,
+        "score": 434.4317647058598,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "wizard": {
+        "scale": 1.099999999999999,
+        "dx": 1,
+        "score": 435.317647058801,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "viking": {
+        "scale": 1.099999999999999,
+        "dx": 1,
+        "score": 426.40941176468937,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "halo": {
+        "scale": 1.099999999999999,
+        "dx": 1,
+        "score": 423.02078431370694,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      },
+      "samurai": {
+        "scale": 1.0899999999999992,
+        "dx": 0.5,
+        "score": 424.34431372546914,
+        "sourceFloor": 122,
+        "referenceFloor": 118
+      }
+    }
+  }
+}

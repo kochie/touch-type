@@ -35,11 +35,22 @@ const prefersReducedMotion = () =>
     !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
 
 /**
- * Current frame index for `anim`. Each avatar gets a random phase so a row of
- * them doesn't blink in unison. `active` false parks it on frame 0.
+ * Current frame index for `anim`. A stable phase key keeps a character in
+ * sync when accessories change; unkeyed sprites receive a random phase. `active` false parks it on frame 0.
  */
-export function useSpriteFrame(anim: SpriteAnimation | undefined, active: boolean): number {
-  const [phase] = useState(() => Math.floor(Math.random() * 6000));
+export function useSpriteFrame(
+  anim: Pick<SpriteAnimation, "timeline" | "total"> | undefined,
+  active: boolean,
+  phaseKey?: string,
+): number {
+  const [phase] = useState(() =>
+    phaseKey
+      ? [...phaseKey].reduce(
+          (hash, char) => (hash * 31 + char.charCodeAt(0)) >>> 0,
+          0,
+        ) % 6000
+      : Math.floor(Math.random() * 6000),
+  );
   const { reduceMotion } = useSettings();
   const run = !!anim && active && !reduceMotion && !prefersReducedMotion();
   const idle = useRef(() => () => {});
@@ -51,11 +62,15 @@ export function useSpriteFrame(anim: SpriteAnimation | undefined, active: boolea
 }
 
 /** True while the pointer is over the avatar's button (or the avatar itself). */
-export function useHostHover(ref: React.RefObject<Element | null>, enabled: boolean): boolean {
+export function useHostHover(
+  ref: React.RefObject<Element | null>,
+  enabled: boolean,
+): boolean {
   const [hover, setHover] = useState(false);
   useEffect(() => {
     if (!enabled || !ref.current) return;
-    const host = ref.current.closest("button, [data-avatar-host]") ?? ref.current;
+    const host =
+      ref.current.closest("button, [data-avatar-host]") ?? ref.current;
     const on = () => setHover(true);
     const off = () => setHover(false);
     host.addEventListener("mouseenter", on);
@@ -72,7 +87,11 @@ export function useHostHover(ref: React.RefObject<Element | null>, enabled: bool
  * Plays `anim` once from the start whenever `playing` turns true and returns
  * the frame to show (or null when not playing). Calls `onDone` at the end.
  */
-export function useOneShot(anim: SpriteAnimation | undefined, playing: boolean, onDone?: () => void): number | null {
+export function useOneShot(
+  anim: Pick<SpriteAnimation, "timeline" | "total"> | undefined,
+  playing: boolean,
+  onDone?: () => void,
+): number | null {
   const [frame, setFrame] = useState<number | null>(null);
   const done = useRef(onDone);
   done.current = onDone;

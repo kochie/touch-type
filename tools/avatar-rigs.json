@@ -1,0 +1,164 @@
+{
+  "classic": {
+    "neck": 78,
+    "hip": 105,
+    "armL": 51,
+    "armR": 78,
+    "eyeY": 65,
+    "eyes": [55, 73],
+    "skin": "#f5ba7b"
+  },
+  "cat": {
+    "neck": 81,
+    "hip": 110,
+    "armL": 51,
+    "armR": 78,
+    "eyeY": 65,
+    "eyes": [54, 74],
+    "skin": "#ef963d"
+  },
+  "ice": {
+    "neck": 80,
+    "hip": 104,
+    "armL": 46,
+    "armR": 82,
+    "eyeY": 69,
+    "eyes": [56, 73],
+    "skin": "#18295b",
+    "floating": true
+  },
+  "cool": { "neck": 78, "hip": 105, "armL": 51, "armR": 78 },
+  "fierce": {
+    "neck": 78,
+    "hip": 105,
+    "armL": 51,
+    "armR": 78,
+    "eyeY": 64,
+    "eyes": [55, 73],
+    "skin": "#efb17a"
+  },
+  "chill": {
+    "neck": 78,
+    "hip": 106,
+    "armL": 51,
+    "armR": 78,
+    "eyeY": 65,
+    "eyes": [55, 73],
+    "skin": "#f0c39f"
+  },
+  "nerd": { "neck": 80, "hip": 108, "armL": 51, "armR": 78 },
+  "robot": {
+    "neck": 76,
+    "hip": 108,
+    "armL": 50,
+    "armR": 79,
+    "eyeY": 64,
+    "eyes": [57, 72],
+    "skin": "#132630",
+    "screen": true
+  },
+  "alien": {
+    "neck": 78,
+    "hip": 108,
+    "armL": 49,
+    "armR": 80,
+    "eyeY": 65,
+    "eyes": [51, 77],
+    "skin": "#7edca9"
+  },
+  "zombie": { "neck": 80, "hip": 106, "armL": 49, "armR": 80 },
+  "ghost": {
+    "neck": 80,
+    "hip": 107,
+    "armL": 47,
+    "armR": 82,
+    "eyeY": 60,
+    "eyes": [56, 73],
+    "skin": "#fff0d5",
+    "floating": true
+  },
+  "dog": {
+    "neck": 80,
+    "hip": 107,
+    "armL": 51,
+    "armR": 78,
+    "eyeY": 65,
+    "eyes": [56, 73],
+    "skin": "#e9994a"
+  },
+  "goldbot": {
+    "neck": 80,
+    "hip": 109,
+    "armL": 48,
+    "armR": 81,
+    "eyeY": 66,
+    "eyes": [56, 73],
+    "skin": "#412438",
+    "screen": true
+  },
+  "ember": {
+    "neck": 95,
+    "hip": 114,
+    "armL": 46,
+    "armR": 82,
+    "eyeY": 81,
+    "eyes": [53, 74],
+    "skin": "#403039"
+  },
+  "torch": {
+    "neck": 80,
+    "hip": 104,
+    "armL": 49,
+    "armR": 79,
+    "eyeY": 68,
+    "eyes": [55, 74],
+    "skin": "#ffb31b",
+    "floating": true
+  },
+  "blaze": {
+    "neck": 78,
+    "hip": 103,
+    "armL": 45,
+    "armR": 83,
+    "eyeY": 65,
+    "eyes": [55, 74],
+    "skin": "#ffbb26",
+    "floating": true
+  },
+  "inferno": {
+    "neck": 80,
+    "hip": 108,
+    "armL": 44,
+    "armR": 84,
+    "eyeY": 66,
+    "eyes": [54, 73],
+    "skin": "#423039"
+  },
+  "phoenix": {
+    "neck": 80,
+    "hip": 107,
+    "armL": 44,
+    "armR": 84,
+    "floating": false
+  },
+  "sun": {
+    "neck": 90,
+    "hip": 109,
+    "armL": 48,
+    "armR": 80,
+    "eyeY": 74,
+    "eyes": [55, 74],
+    "skin": "#fabc32",
+    "floating": true
+  },
+  "snow": {
+    "neck": 86,
+    "hip": 114,
+    "armL": 46,
+    "armR": 83,
+    "eyeY": 75,
+    "eyes": [55, 73],
+    "skin": "#f4f4ff",
+    "floating": true
+  }
+}

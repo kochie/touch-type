@@ -2,16 +2,17 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { Pixelify_Sans } from "next/font/google";
 import clsx from "clsx";
 import { toast } from "sonner";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faXmark } from "@fortawesome/pro-regular-svg-icons";
+import { faCheck, faEyeSlash, faXmark } from "@fortawesome/pro-regular-svg-icons";
 import Modal from "@/components/Modal";
 import { AvatarComposite } from "@/components/avatars/AvatarComposite";
 import { AvatarPicker } from "@/components/avatars/AvatarPicker";
 import { useSupabase } from "@/lib/supabase-provider";
 import { ModalType, useModal } from "@/lib/modal-provider";
-import { useSettings } from "@/lib/settings_hook";
+import { useSettings, useSettingsDispatch } from "@/lib/settings_hook";
 import { isPremiumPlan, usePlan } from "@/lib/plan_hook";
 import { metrics } from "@/lib/metrics";
 import { useCompanionInternal } from "@/lib/companion/companion-provider";
@@ -25,7 +26,12 @@ import {
   type Point,
 } from "@/lib/companion/position";
 
+// The avatar is pixel art, so its speech is set in a pixel font to match.
+const pixelFont = Pixelify_Sans({ subsets: ["latin"], display: "swap" });
+
 const SIZE = 72;
+const MENU_WIDTH = 176;
+const MENU_HEIGHT = 84;
 const STORAGE_KEY = "touch-typer-companion-pos";
 const SHOWN_ROUTES = new Set(["/", "/code", "/pvp/challenge"]);
 
@@ -40,10 +46,11 @@ const normalise = (path: string | null) =>
 
 export default function Companion() {
   const settings = useSettings();
+  const dispatchSettings = useSettingsDispatch();
   const pathname = usePathname();
   const { user, supabase } = useSupabase();
   const isPremium = isPremiumPlan(usePlan());
-  const { message, dismiss, setHovering } = useCompanionInternal();
+  const { message, dismiss, setHovering, typing } = useCompanionInternal();
 
   const visible =
     settings.companion && !!user && SHOWN_ROUTES.has(normalise(pathname));
@@ -56,6 +63,8 @@ export default function Companion() {
   const [fraction, setFraction] = useState<Fraction>(() => parseStoredFraction(null));
   const [dragPoint, setDragPoint] = useState<Point | null>(null);
   const [playVictory, setPlayVictory] = useState(false);
+  const [playDefeat, setPlayDefeat] = useState(false);
+  const [menu, setMenu] = useState<Point | null>(null);
   const drag = useRef<{ start: Point; origin: Point; moved: boolean } | null>(null);
 
   useEffect(() => {
@@ -91,8 +100,54 @@ export default function Companion() {
   }, [visible, user, supabase, pathname]);
 
   useEffect(() => {
-    if (message?.victory) setPlayVictory(true);
+    if (message?.victory) {
+      setPlayDefeat(false);
+      setPlayVictory(true);
+    } else if (message?.defeat) {
+      setPlayVictory(false);
+      setPlayDefeat(true);
+    }
   }, [message]);
+
+  // The right-click menu closes on any outside press, Escape, or a resize.
+  useEffect(() => {
+    if (!menu) return;
+    const close = () => setMenu(null);
+    const onPointerDown = (e: PointerEvent) => {
+      if (!(e.target as Element | null)?.closest?.("[data-companion-menu]")) close();
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+    };
+    window.addEventListener("pointerdown", onPointerDown, true);
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", close);
+    return () => {
+      window.removeEventListener("pointerdown", onPointerDown, true);
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", close);
+    };
+  }, [menu]);
+
+  const hideCompanion = useCallback(() => {
+    setMenu(null);
+    metrics.count("companion.disabled");
+    dispatchSettings({ type: "SET_COMPANION", companion: false });
+    toast("Companion hidden", {
+      description: "Turn it back on in Settings, under Practice.",
+    });
+  }, [dispatchSettings]);
+
+  const toggleReduceMotion = useCallback(() => {
+    setMenu(null);
+    metrics.count("settings.reduce_motion_toggled", 1, {
+      enabled: !settings.reduceMotion,
+    });
+    dispatchSettings({
+      type: "SET_REDUCE_MOTION",
+      reduceMotion: !settings.reduceMotion,
+    });
+  }, [dispatchSettings, settings.reduceMotion]);
 
   const saveAvatar = useCallback(
     async (nextFace: string, nextHat: string | null) => {
@@ -219,6 +274,10 @@ export default function Companion() {
             onPointerMove={onPointerMove}
             onPointerUp={onPointerUp}
             onPointerCancel={onPointerCancel}
+            onContextMenu={(e) => {
+              e.preventDefault();
+              setMenu({ x: e.clientX, y: e.clientY });
+            }}
             className="companion-breathe pointer-events-auto cursor-grab touch-none select-none active:cursor-grabbing"
             style={{ width: SIZE, height: SIZE }}
           >
@@ -227,6 +286,8 @@ export default function Companion() {
               hat={hat}
               size={SIZE}
               motion="idle"
+              activity={playDefeat ? "defeat" : typing && !pickerOpen ? "typing" : "idle"}
+              onAnimationEnd={() => setPlayDefeat(false)}
               victory={playVictory}
               onVictoryEnd={() => setPlayVictory(false)}
             />
@@ -238,13 +299,16 @@ export default function Companion() {
               onMouseEnter={() => setHovering(true)}
               onMouseLeave={() => setHovering(false)}
               className={clsx(
+                pixelFont.className,
                 "pointer-events-auto absolute w-64 max-w-[calc(100vw-2rem)] rounded-xl border bg-surface py-2.5 pl-3 pr-8 text-sm text-fg shadow-lg",
                 TONE_BORDER[message.tone],
                 above ? "bottom-full mb-2" : "top-full mt-2",
                 alignRight ? "right-0" : "left-0",
               )}
             >
-              {message.text}
+              <span style={{ WebkitFontSmoothing: "none", fontSmooth: "never" } as React.CSSProperties}>
+                {message.text}
+              </span>
               <button
                 type="button"
                 tabIndex={-1}
@@ -259,6 +323,45 @@ export default function Companion() {
           )}
         </div>
       </div>
+
+      {menu && (
+        <div
+          data-companion-menu
+          role="menu"
+          style={{
+            left: Math.min(menu.x, viewport.w - MENU_WIDTH - 8),
+            top: Math.min(menu.y, viewport.h - MENU_HEIGHT - 8),
+            width: MENU_WIDTH,
+          }}
+          className="fixed z-[55] overflow-hidden rounded-lg border border-line bg-surface py-1 text-sm text-fg shadow-lg"
+        >
+          <button
+            type="button"
+            role="menuitemcheckbox"
+            aria-checked={settings.reduceMotion}
+            tabIndex={-1}
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={toggleReduceMotion}
+            className="flex w-full items-center justify-between px-3 py-1.5 text-left hover:bg-inset"
+          >
+            Reduce motion
+            {settings.reduceMotion && (
+              <FontAwesomeIcon icon={faCheck} className="h-3 w-3" />
+            )}
+          </button>
+          <button
+            type="button"
+            role="menuitem"
+            tabIndex={-1}
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={hideCompanion}
+            className="flex w-full items-center justify-between px-3 py-1.5 text-left hover:bg-inset"
+          >
+            Hide companion
+            <FontAwesomeIcon icon={faEyeSlash} className="h-3 w-3" />
+          </button>
+        </div>
+      )}
 
       <Modal
         open={pickerOpen}

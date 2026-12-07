@@ -192,6 +192,7 @@ test("a match won with a slower best round does not claim a CPM margin", () => {
 test("a match lost with a faster best round does not claim a CPM margin", () => {
   const msg = coachMatch({ won: false, myBestCpm: 450, opponentBestCpm: 400 });
   expect(msg.tone).toBe("coach");
+  expect(msg.defeat).toBe(true);
   expect(msg.text).not.toMatch(/by \d/);
 });
 

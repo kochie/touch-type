@@ -8,6 +8,8 @@ import { AvatarComposite } from "@/components/avatars/AvatarComposite";
 import { Confetti } from "@/components/avatars/UnlockCelebration";
 import { FACE_ANIMATIONS, frameAt } from "@/components/avatars/sprite-frames";
 import { VICTORY_ANIMATIONS } from "@/components/avatars/sprite-victory";
+import { ARCADE_ACTIVITIES, ARCADE_MOTIONS, type ArcadeActivity } from "@/components/avatars/arcade-motion";
+import { hasArcadePortrait } from "@/components/avatars/arcade-roster";
 import { FACES, HATS } from "@/lib/avatars";
 
 const SPEEDS = [0.25, 0.5, 1, 2];
@@ -21,11 +23,13 @@ export default function AvatarDebugPage() {
   const [pinned, setPinned] = useState<number | null>(null);
   const [clock, setClock] = useState(0);
   const [burst, setBurst] = useState(0);
-  const [mode, setMode] = useState<"idle" | "victory">("idle");
+  const [mode, setMode] = useState<ArcadeActivity>("idle");
   const [playVictory, setPlayVictory] = useState(false);
   const last = useRef<number | null>(null);
 
-  const anim = mode === "victory" ? VICTORY_ANIMATIONS[face] : FACE_ANIMATIONS[face];
+  const anim = hasArcadePortrait(face)
+    ? ARCADE_MOTIONS[mode]
+    : mode === "victory" ? VICTORY_ANIMATIONS[face] : FACE_ANIMATIONS[face];
 
   useEffect(() => {
     if (!playing || pinned !== null) {
@@ -107,7 +111,7 @@ export default function AvatarDebugPage() {
         <div className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center gap-6 rounded-xl bg-slate-950 text-slate-100 p-4">
             <div className="flex h-56 w-56 items-center justify-center rounded-xl bg-slate-900">
-              <AvatarComposite face={face} hat={hat} size={192} frame={playVictory ? undefined : frame} animation={mode} victory={playVictory} onVictoryEnd={() => setPlayVictory(false)} />
+              <AvatarComposite face={face} hat={hat} size={192} frame={playVictory ? undefined : frame} animation={mode === "victory" ? "victory" : "idle"} activity={mode} victory={playVictory} onVictoryEnd={() => setPlayVictory(false)} />
             </div>
             <div className="flex min-w-[14rem] flex-1 flex-col gap-3 text-sm">
               <div className="text-lg font-semibold">{FACES.find((f) => f.slug === face)?.name}</div>
@@ -133,7 +137,7 @@ export default function AvatarDebugPage() {
                 )}
               </div>
               <div className="flex items-center gap-2">
-                {(["idle", "victory"] as const).map((m) => (
+                {ARCADE_ACTIVITIES.map((m) => (
                   <button key={m} onClick={() => { setMode(m); setPinned(null); setClock(0); }} className={`rounded-md px-2.5 py-1.5 text-xs font-semibold capitalize ${mode === m ? "bg-violet-500/30 text-violet-200" : "bg-slate-800 text-slate-400 hover:bg-slate-700"}`}>
                     {m}
                   </button>
@@ -156,7 +160,7 @@ export default function AvatarDebugPage() {
                     onClick={() => { setPlaying(false); setPinned(i); }}
                     className={`flex w-[4.5rem] flex-col items-center gap-1 rounded-lg border p-1.5 text-[10px] ${frame === i ? "border-amber-400 bg-amber-400/10" : "border-slate-800 bg-slate-900 hover:border-slate-600"} ${pinned === i ? "ring-1 ring-amber-300" : ""}`}
                   >
-                    <AvatarComposite face={face} hat={hat} size={48} frame={i} animation={mode} />
+                    <AvatarComposite face={face} hat={hat} size={48} frame={i} animation={mode === "victory" ? "victory" : "idle"} activity={mode} />
                     <span className="truncate text-slate-400">{anim.labels[i]}</span>
                   </button>
                 ))}
