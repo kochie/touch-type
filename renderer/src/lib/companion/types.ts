@@ -8,6 +8,8 @@ export interface CompanionMessage {
   rule?: string;
   /** Play the avatar's one-shot victory animation as the bubble appears. */
   victory?: boolean;
+  /** Play a short defeat animation after a lost match. */
+  defeat?: boolean;
 }
 
 export interface RunSummary {

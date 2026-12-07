@@ -51,3 +51,7 @@ export const AlpineHat = sprite(HAT_SPRITES.alpine);
 export const NordicHat = sprite(HAT_SPRITES.nordic);
 export const PithHat = sprite(HAT_SPRITES.pith);
 export const GrandmasterHat = sprite(HAT_SPRITES.grandmaster);
+
+// These characters use their full-body artwork in frame and victory tooling too.
+export const IceFace = () => <image href="/avatars/arcade-club/ice.png" width="64" height="64" />;
+export const SnowFace = () => <image href="/avatars/arcade-club/snow.png" width="64" height="64" />;

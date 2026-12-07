@@ -75,7 +75,7 @@ export function coachMatch(match: MatchSummary): CompanionMessage {
     diff <= -1
       ? `Lost by ${-diff} CPM. Stay patient, accuracy wins close ones.`
       : "Lost the match. Stay patient, accuracy wins close ones.";
-  return rules(text, "coach");
+  return { ...rules(text, "coach"), defeat: true };
 }
 
 /**

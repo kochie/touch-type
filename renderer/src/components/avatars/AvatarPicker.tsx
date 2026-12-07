@@ -17,8 +17,7 @@ import {
   type HatDef,
 } from "@/lib/avatars";
 import { AvatarComposite } from "./AvatarComposite";
-import { ArcadePortrait } from "./ArcadePortrait";
-import { ARCADE_CONCEPTS, type ArcadeConcept } from "./arcade-roster";
+import { HatIcon } from "./HatIcon";
 import { HoverTip } from "./HoverTip";
 import { clearNewUnlock, getNewUnlocks, unlockId } from "@/lib/avatar-unlocks";
 import { useSupabaseClient } from "@/lib/supabase-provider";
@@ -54,7 +53,6 @@ export function AvatarPicker({
   const stats = { ...fetched, longestStreak };
   // Locked items can be previewed without equipping them.
   const [preview, setPreview] = useState<{ face?: string; hat?: string | null }>({});
-  const [concept, setConcept] = useState<ArcadeConcept | null>(null);
   const [fresh, setFresh] = useState<string[]>([]);
   useEffect(() => setFresh(getNewUnlocks(userId)), [userId]);
   const dismissNew = (id: string) => {
@@ -127,7 +125,6 @@ export function AvatarPicker({
         aria-disabled={!unlocked}
         onMouseEnter={() => dismissNew(unlockId("hat", hat.slug))}
         onClick={() => {
-          setConcept(null);
           const value = hat.slug === "none" ? null : hat.slug;
           if (unlocked) {
             metrics.count("avatar.equipped", 1, { kind: "hat", item: hat.slug });
@@ -149,12 +146,7 @@ export function AvatarPicker({
             : "border-slate-800 bg-slate-900 opacity-50 hover:opacity-80",
         ].join(" ")}
       >
-        <AvatarComposite
-          face={shownFace}
-          hat={hat.slug === "none" ? null : hat.slug}
-          size={36}
-          motion="hover"
-        />
+        <HatIcon hat={hat} />
         {newBadge(unlockId("hat", hat.slug))}
         {!unlocked && (
           <span className="absolute bottom-0.5 right-0.5">
@@ -195,24 +187,13 @@ export function AvatarPicker({
       <div className="flex gap-6">
         {/* Preview */}
         <div className="flex h-fit w-48 shrink-0 flex-col items-center gap-2 rounded-xl bg-slate-900 p-4">
-          {concept ? (
-            <ArcadePortrait
-              key={concept.face}
-              face={concept.face}
-              name={concept.name}
-              size={112}
-              animate
-              fallback={<span className="text-sm text-slate-400">Preview unavailable</span>}
-            />
-          ) : (
-            <AvatarComposite face={shownFace} hat={shownHat} size={112} arcadeIdle />
-          )}
+          <AvatarComposite face={shownFace} hat={shownHat} size={112} arcadeIdle />
           <p
             className={`text-center text-[10px] font-semibold uppercase tracking-widest ${
-              concept || previewLocked ? "text-amber-400" : "text-slate-500"
+              previewLocked ? "text-amber-400" : "text-slate-500"
             }`}
           >
-            {concept ? "Concept · preview only" : previewLocked ? "Locked · preview only" : "Preview"}
+            {previewLocked ? "Locked · preview only" : "Preview"}
           </p>
         </div>
 
@@ -237,7 +218,6 @@ export function AvatarPicker({
                 aria-disabled={!unlocked}
                 onMouseEnter={() => dismissNew(unlockId("face", face.slug))}
                 onClick={() => {
-                  setConcept(null);
                   if (unlocked) {
                     metrics.count("avatar.equipped", 1, { kind: "face", item: face.slug });
                     onFaceChange(face.slug);
@@ -269,27 +249,6 @@ export function AvatarPicker({
               </HoverTip>
             );
           })}
-            </div>
-          </section>
-
-          <section aria-label="Arcade Club concepts">
-            <p className="mb-2 text-[9px] font-bold uppercase tracking-widest text-slate-500">
-              Arcade Club concepts
-            </p>
-            <div className="flex gap-2">
-              {ARCADE_CONCEPTS.map((item) => (
-                <button
-                  key={item.face}
-                  type="button"
-                  aria-label={"Preview " + item.name}
-                  aria-pressed={concept?.face === item.face}
-                  onClick={() => setConcept((current) => current?.face === item.face ? null : item)}
-                  className="grid w-14 place-items-center rounded-xl border border-slate-700 bg-slate-800 p-1 text-[10px] text-slate-300 hover:border-violet-500 aria-pressed:border-violet-500"
-                >
-                  <ArcadePortrait face={item.face} name="" size={34} animate={false} fallback={null} />
-                  <span>{item.name}</span>
-                </button>
-              ))}
             </div>
           </section>
 

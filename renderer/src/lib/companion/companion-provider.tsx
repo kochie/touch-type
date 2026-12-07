@@ -17,6 +17,7 @@ import {
   isTypingNow,
   messageKey,
   shouldDismissOnKey,
+  TYPING_GRACE_MS,
 } from "./gate";
 import type { CompanionMessage } from "./types";
 
@@ -52,6 +53,7 @@ interface CompanionApi {
 /** What the overlay needs on top of the public API. */
 interface CompanionInternal extends CompanionApi {
   message: CompanionMessage | null;
+  typing: boolean;
   /** Pause the auto-dismiss timer, e.g. while the pointer is over the bubble. */
   setHovering(hovering: boolean): void;
 }
@@ -63,6 +65,7 @@ export function CompanionProvider({ children }: { children: React.ReactNode }) {
   const enabled = settings.companion;
   const [shown, setShown] = useState<Shown | null>(null);
   const [hovering, setHovering] = useState(false);
+  const [typing, setTyping] = useState(false);
   const shownRef = useRef<Shown | null>(null);
   const lastKeyRef = useRef<string | null>(null);
   const lastTypedAtRef = useRef<number | null>(null);
@@ -126,12 +129,26 @@ export function CompanionProvider({ children }: { children: React.ReactNode }) {
 
   // Know when the player is typing, so nothing but a run's own result speaks mid-run.
   useEffect(() => {
-    if (!enabled) return;
-    const onKeyDown = () => {
+    if (!enabled) {
+      setTyping(false);
+      return;
+    }
+    let timer: number | undefined;
+    const onKeyDown = (event: KeyboardEvent) => {
       lastTypedAtRef.current = Date.now();
+      if (
+        event.metaKey || event.ctrlKey || event.altKey ||
+        (event.key.length !== 1 && event.key !== "Backspace")
+      ) return;
+      setTyping(true);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => setTyping(false), TYPING_GRACE_MS);
     };
     window.addEventListener("keydown", onKeyDown, true);
-    return () => window.removeEventListener("keydown", onKeyDown, true);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown, true);
+      window.clearTimeout(timer);
+    };
   }, [enabled]);
 
   useEffect(
@@ -177,9 +194,10 @@ export function CompanionProvider({ children }: { children: React.ReactNode }) {
       say,
       dismiss,
       message: shown?.message ?? null,
+      typing,
       setHovering,
     }),
-    [say, dismiss, shown],
+    [say, dismiss, shown, typing],
   );
 
   return (

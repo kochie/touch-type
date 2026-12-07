@@ -9,17 +9,21 @@ export function ArcadePortrait({
   size = 40,
   animate,
   fallback,
+  hat,
 }: {
   face: string;
   name: string;
   size?: number;
   animate: boolean;
   fallback: ReactNode;
+  hat?: string;
 }) {
   const { reduceMotion } = useSettings();
   const [failedIdle, setFailedIdle] = useState(false);
   const [failedStill, setFailedStill] = useState(false);
-  const asset = `/avatars/arcade-club/${face}`;
+  const asset = hat
+    ? `/avatars/arcade-club/hats/${face}/${hat}`
+    : `/avatars/arcade-club/${face}`;
   if (failedStill) return fallback;
 
   return (
