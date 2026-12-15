@@ -1,6 +1,9 @@
 import { Languages } from "@/lib/settings_hook";
 
-function mapLocaleToLanguage(locale: string): Languages {
+function mapLocaleToLanguage(locale: string | null | undefined): Languages {
+  // The IPC call can resolve to undefined (e.g. a main process that predates
+  // the getSystemLocale handler), so treat anything but a string as English.
+  if (typeof locale !== "string" || locale === "") return Languages.ENGLISH;
   // Map built inside the function to avoid circular-dependency evaluation order issues
   const LOCALE_MAP: Array<{ prefix: string; language: Languages }> = [
     { prefix: "fr", language: Languages.FRENCH },

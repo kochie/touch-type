@@ -19,7 +19,7 @@ import prepareNext from "./electron-next";
 import {autoUpdater} from 'electron-updater';
 
 import log from "electron-log";
-import { init } from "@sentry/electron/main";
+import { init, captureException } from "@sentry/electron/main";
 import { metrics } from "./metrics";
 import { readFile } from "fs/promises";
 import serve from "electron-serve";
@@ -32,6 +32,7 @@ import { setupNotificationScheduler } from "./notification-scheduler";
 import { setupTray, setIsQuitting } from "./tray";
 import { setupStartupHandlers, shouldStartMinimized } from "./startup";
 import { offlineErrorCode } from "./network-errors";
+import { isSupersededNavigation, loadErrorCode } from "./load-errors";
 
 // import { fileURLToPath } from "node:url";
 
@@ -163,6 +164,35 @@ async function handleShowOpenDialog() {
 }
 
 const loadURL = serve({ directory: "renderer/out" });
+
+/**
+ * Load the renderer without letting a failed navigation escape as an
+ * unhandled rejection. A superseded navigation (ERR_ABORTED) is ignored; any
+ * other failure is retried once, then reported as a handled error.
+ */
+async function loadRenderer(win: BrowserWindow, load: () => Promise<void>): Promise<void> {
+  try {
+    await load();
+    return;
+  } catch (err) {
+    if (isSupersededNavigation(err)) {
+      log.info("Renderer navigation superseded during load:", String(err));
+      return;
+    }
+    log.error("Renderer failed to load, retrying once:", err);
+  }
+
+  await new Promise((resolve) => setTimeout(resolve, 1000));
+  if (win.isDestroyed()) return;
+
+  try {
+    await load();
+  } catch (err) {
+    if (isSupersededNavigation(err)) return;
+    log.error("Renderer failed to load after retry:", err);
+    captureException(err, { tags: { "renderer.load_error": loadErrorCode(err) ?? "unknown" } });
+  }
+}
 
 const appStartTime = Date.now();
 
@@ -589,9 +619,9 @@ app.on("ready", async () => {
     console.log("Running in development");
 
     await prepareNext("./renderer");
-    await mainWindow.loadURL("http://localhost:8000/");
+    await loadRenderer(mainWindow, () => mainWindow.loadURL("http://localhost:8000/"));
   } else {
-    await loadURL(mainWindow);
+    await loadRenderer(mainWindow, () => loadURL(mainWindow));
   }
 
   // const url = isDev.default
